@@ -28,7 +28,7 @@
                 <h5 class="card-title">Your issue</h5>
                 <form id="edit-support-ticket-form" method="post" asp-page-handler="Edit">
                     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                    <div class="form-group">
+                    <div class="mb-3">
                         <label asp-for="Input.IssueDescription"></label>
                         <textarea asp-for="Input.IssueDescription" class="form-control" rows="4"></textarea>
                         <span asp-validation-for="Input.IssueDescription" class="text-danger"></span>
@@ -59,7 +59,7 @@ else
             </p>
             <form id="support-ticket-form" method="post">
                 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                <div class="form-group">
+                <div class="mb-3">
                     <label asp-for="Input.IssueDescription"></label>
                     <textarea asp-for="Input.IssueDescription" class="form-control" rows="4"></textarea>
                     <span asp-validation-for="Input.IssueDescription" class="text-danger"></span>

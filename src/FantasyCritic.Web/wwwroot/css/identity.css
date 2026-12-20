@@ -1,3 +1,257 @@
+/* The account pages' styles, on Bootstrap 5.3 from the CDN in dark mode (Pages/Shared/_Layout.cshtml).
+
+   They aren't built from the client's SCSS, so sign-in works whatever state the client's build is in. The colours and
+   component styles below copy the client's src/FantasyCritic.VueClientApp/src/scss: _custom-bootstrap.scss for the
+   theme colours, _bootstrap-overrides.scss and _site.scss for the rest. Change them there and here together. */
+
+/* The theme colours, and links in the brand orange */
+[data-bs-theme='dark'] {
+    --bs-primary: #d6993a;
+    --bs-primary-rgb: 214, 153, 58;
+    --bs-secondary: #3a3a3a;
+    --bs-secondary-rgb: 58, 58, 58;
+    --bs-success: #45621d;
+    --bs-success-rgb: 69, 98, 29;
+    --bs-info: #3aacd6;
+    --bs-info-rgb: 58, 172, 214;
+    --bs-warning: #d96b36;
+    --bs-warning-rgb: 217, 107, 54;
+    --bs-danger: #aa1e1e;
+    --bs-danger-rgb: 170, 30, 30;
+    --bs-dark: #15171a;
+    --bs-dark-rgb: 21, 23, 26;
+
+    --bs-link-color: #d6993a;
+    --bs-link-color-rgb: 214, 153, 58;
+    --bs-link-hover-color: #a27022;
+    --bs-link-hover-color-rgb: 162, 112, 34;
+
+    --bs-card-bg: #3a3a3a;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* A link in a paragraph is underlined: the brand orange alone doesn't stand out enough from the text around it */
+p a:not(.btn) {
+    text-decoration: underline;
+}
+
+body {
+    background-color: black;
+    color: white;
+    background-image: url("/images/bg-geo-texture.png");
+    background-repeat: repeat;
+    min-width: 250px;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+label {
+    font-weight: bold;
+}
+
+/* Bootstrap 4 spaced a label from its field; Bootstrap 5 leaves that to .form-label */
+label:not(.form-check-label) {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.text-danger {
+    font-weight: bold;
+}
+
+.form-control:disabled {
+    color: #eeeeee;
+}
+
+/* A panel on the page, as the client's .text-well */
+.text-well {
+    padding: 20px;
+    background: rgba(50, 50, 50, 0.7);
+    border-radius: 5px;
+}
+
+/* Buttons: bold capitals, in the theme colours, with black text on the light ones as Bootstrap picks in the client */
+a.btn,
+input.btn,
+button.btn:not(.nav-link):not(.login-button) {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.btn {
+    --bs-btn-border-radius: 0.4rem;
+}
+
+.btn-primary {
+    --bs-btn-color: #000;
+    --bs-btn-bg: #d6993a;
+    --bs-btn-border-color: #d6993a;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #dca858;
+    --bs-btn-hover-border-color: #daa34e;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #dead61;
+    --bs-btn-active-border-color: #daa34e;
+    --bs-btn-disabled-color: #000;
+    --bs-btn-disabled-bg: #d6993a;
+    --bs-btn-disabled-border-color: #d6993a;
+    --bs-btn-focus-shadow-rgb: 182, 130, 49;
+}
+
+/* The client's secondary control grey: lighter than the theme's secondary, which is the panels' own grey */
+.btn-secondary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #5c5c5c;
+    --bs-btn-border-color: #5c5c5c;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #4e4e4e;
+    --bs-btn-hover-border-color: #4a4a4a;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #4a4a4a;
+    --bs-btn-active-border-color: #454545;
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #5c5c5c;
+    --bs-btn-disabled-border-color: #5c5c5c;
+    --bs-btn-focus-shadow-rgb: 116, 116, 116;
+}
+
+.btn-info {
+    --bs-btn-color: #000;
+    --bs-btn-bg: #3aacd6;
+    --bs-btn-border-color: #3aacd6;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #58b8dc;
+    --bs-btn-hover-border-color: #4eb4da;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #61bdde;
+    --bs-btn-active-border-color: #4eb4da;
+    --bs-btn-focus-shadow-rgb: 49, 146, 182;
+}
+
+.btn-danger {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #aa1e1e;
+    --bs-btn-border-color: #aa1e1e;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #911a1a;
+    --bs-btn-hover-border-color: #881818;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #881818;
+    --bs-btn-active-border-color: #801717;
+    --bs-btn-focus-shadow-rgb: 183, 64, 64;
+}
+
+.btn-warning {
+    --bs-btn-color: #000;
+    --bs-btn-bg: #d96b36;
+    --bs-btn-border-color: #d96b36;
+    --bs-btn-hover-color: #000;
+    --bs-btn-hover-bg: #df8154;
+    --bs-btn-hover-border-color: #dd7a4a;
+    --bs-btn-active-color: #000;
+    --bs-btn-active-bg: #e1895e;
+    --bs-btn-active-border-color: #dd7a4a;
+    --bs-btn-focus-shadow-rgb: 184, 91, 46;
+}
+
+.btn-success {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #45621d;
+    --bs-btn-border-color: #45621d;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #3b5319;
+    --bs-btn-hover-border-color: #374e17;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #374e17;
+    --bs-btn-active-border-color: #344a16;
+    --bs-btn-focus-shadow-rgb: 97, 122, 63;
+}
+
+/* Alerts in the theme colour itself, as the client's, not Bootstrap 5's pale tints */
+.alert {
+    --bs-alert-border-radius: 0;
+    --bs-alert-border-color: transparent;
+    font-weight: bold;
+}
+
+.alert-success {
+    --bs-alert-bg: #45621d;
+    --bs-alert-color: #fff;
+    --bs-alert-link-color: #fff;
+}
+
+.alert-danger {
+    --bs-alert-bg: #aa1e1e;
+    --bs-alert-color: #fff;
+    --bs-alert-link-color: #fff;
+}
+
+.alert-warning {
+    --bs-alert-bg: #d96b36;
+    --bs-alert-color: #000;
+    --bs-alert-link-color: #000;
+}
+
+.alert-info {
+    --bs-alert-bg: #3aacd6;
+    --bs-alert-color: #000;
+    --bs-alert-link-color: #000;
+}
+
+.alert a:not(.btn) {
+    color: var(--bs-alert-link-color);
+    text-decoration: underline;
+}
+
+.alert > :last-child,
+.popover-body > :last-child {
+    margin-bottom: 0;
+}
+
+/* The site's pills: bold, white until chosen, outlined in orange */
+.nav-pills {
+    --bs-nav-pills-border-radius: 0.4rem;
+    --bs-nav-pills-link-active-color: #000;
+    --bs-nav-pills-link-active-bg: #d6993a;
+    --bs-nav-link-color: #fff;
+    --bs-nav-link-hover-color: #fff;
+    --bs-nav-link-font-weight: bolder;
+    gap: 0.5rem;
+}
+
+.nav-pills .nav-link {
+    border: 1px solid var(--bs-primary);
+}
+
+.nav-pills .nav-link:not(.active):hover {
+    background-color: rgba(var(--bs-primary-rgb), 0.15);
+    text-decoration: none;
+}
+
+.card,
+.card .list-group .list-group-item {
+    background-color: #414141;
+}
+
+.card-header {
+    font-size: 25px;
+}
+
+.list-group-item label {
+    font-size: 15px;
+}
+
+/* The header */
 .main-navbar {
     padding: 0;
     margin: 0;
@@ -6,33 +260,18 @@
     padding-bottom: 1px;
 }
 
+.main-navbar .nav-link {
+    color: var(--bs-link-color);
+}
+
 .logo-link {
     padding-bottom: 4px;
 }
 
-.full-logo, .minimal-logo {
+.full-logo,
+.minimal-logo {
     height: 47px;
     margin-left: 16px;
-}
-
-a, .nav-link {
-    color: #D6993A;
-}
-
-.btn-primary {
-    background-color: #D6993A;
-}
-
-.btn {
-    border: none;
-}
-
-.alert-danger, btn-danger {
-    background-color: #AA1E1E;
-}
-
-.form-control:disabled {
-    color: #eeeeee;
 }
 
 .top-nav-button {
@@ -53,16 +292,7 @@ a, .nav-link {
     }
 }
 
-body {
-    background-color: black;
-    color: white;
-    background-image: url("/images/bg-geo-texture.png");
-    background-repeat: repeat;
-    min-width: 250px;
-    width: auto !important;
-    width: 250px;
-}
-
+/* External sign-in buttons, each in its provider's colour */
 .login-button {
     padding: 2px;
     padding-right: 8px;
@@ -70,10 +300,12 @@ body {
     font-weight: bolder;
     width: 230px;
     text-align: left;
+    color: #fff;
 }
 
 .login-button:hover {
     filter: brightness(90%);
+    color: #fff;
 }
 
 .login-button-google {
@@ -115,16 +347,4 @@ body {
 .consent-buttons {
     display: flex;
     gap: 5px;
-}
-
-.card, .card .list-group .list-group-item {
-    background-color: #414141;
-}
-
-.card-header {
-    font-size: 25px;
-}
-
-.list-group-item label {
-    font-size: 15px;
 }
