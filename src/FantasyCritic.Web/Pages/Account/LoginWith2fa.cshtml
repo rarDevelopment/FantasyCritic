@@ -5,11 +5,10 @@
     ViewData["Title"] = "Two-factor authentication";
 }
 
-<h1>@ViewData["Title"]</h1>
-<hr />
-<p>Your login is protected with an authenticator app. Enter your authenticator code below.</p>
-<div class="row">
-    <div class="col-md-4">
+<div class="account-page">
+    <h1>@ViewData["Title"]</h1>
+    <div class="text-well">
+        <p>Your login is protected with an authenticator app. Enter your authenticator code below.</p>
         <form method="post" asp-route-returnUrl="@Model.ReturnUrl">
             <input asp-for="RememberMe" type="hidden" />
             <div asp-validation-summary="All" class="text-danger"></div>
@@ -24,16 +23,16 @@
                     <label asp-for="Input.RememberMachine" class="form-check-label">@Html.DisplayNameFor(m => m.Input.RememberMachine)</label>
                 </div>
             </div>
-            <div class="mb-3">
-                <button type="submit" class="btn btn-primary">Log in</button>
-            </div>
+            <button type="submit" class="btn btn-primary w-100">Log in</button>
         </form>
+        <p class="account-links">
+            <span>
+                Don't have access to your authenticator device? You can
+                <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">log in with a recovery code</a>.
+            </span>
+        </p>
     </div>
 </div>
-<p>
-    Don't have access to your authenticator device? You can
-    <a id="recovery-code-login" asp-page="./LoginWithRecoveryCode" asp-route-returnUrl="@Model.ReturnUrl">log in with a recovery code</a>.
-</p>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

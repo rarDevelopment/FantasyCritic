@@ -80,6 +80,67 @@ label:not(.form-check-label) {
     border-radius: 5px;
 }
 
+/* A sign-in flow page: its heading and one centred panel, narrow enough for a form */
+.account-page {
+    max-width: 30rem;
+    margin: 1.5rem auto 0;
+}
+
+/* Login and Register, whose panel holds the password form and the external sign-in buttons side by side from md */
+.account-page-wide {
+    max-width: 50rem;
+}
+
+.account-page > h1 {
+    margin-bottom: 1rem;
+}
+
+.account-page .text-well > :last-child,
+.account-page .text-well form > :last-child {
+    margin-bottom: 0;
+}
+
+.account-page .text-well h4 {
+    margin-bottom: 1rem;
+}
+
+/* From md the external sign-in column is set off from the form by a line; on a phone it sits below the form */
+.external-sign-in {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (min-width: 768px) {
+    .external-sign-in {
+        margin-top: 0;
+        padding-top: 0;
+        padding-left: 1.5rem;
+        border-top: none;
+        border-left: 1px solid rgba(255, 255, 255, 0.2);
+    }
+}
+
+.external-sign-in .login-button {
+    display: block;
+    width: 100%;
+}
+
+.external-sign-in .login-button:last-child {
+    margin-bottom: 0;
+}
+
+/* The links under the login button */
+.account-links {
+    list-style: none;
+    padding: 1rem 0 0;
+    margin: 1rem 0 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
 /* Buttons: bold capitals, in the theme colours, with black text on the light ones as Bootstrap picks in the client */
 a.btn,
 input.btn,

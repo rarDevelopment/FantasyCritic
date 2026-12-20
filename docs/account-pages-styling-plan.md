@@ -41,6 +41,12 @@ as an "or" between the password form and the external sign-in buttons, goes in a
   a phone, with the buttons full width and the same size as each other.
 - The links under the login form (forgot password, register, resend confirmation) grouped below the button.
 
+As built: the panel is `.account-page` (30rem) with a `.text-well` inside; Login and Register widen to
+`.account-page-wide` (50rem) only when at least one external provider is set up, which isn't the case locally, so
+without one they show the form alone at the narrow width. A line sets the buttons off from the form (on their left
+from md, above them on a phone), with no "or" in it. Each form's submit button is full width. The `<hr />`s under the
+headings go; the subheadings ("Enter your email.") move into the panel.
+
 ## 3. Manage account
 
 - The side nav styled as the site's pills (orange when active), turning into a row that wraps above the content on a
