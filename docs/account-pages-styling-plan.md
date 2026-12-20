@@ -64,3 +64,31 @@ Support Ticket's cards become sections of the panel (a darker fill and a thin bo
 
 - The logo bar matched to the client's top nav: its height, background and the logo's size, with the Manage Account,
   Logout, Log In and Sign Up links styled as the client's.
+
+As built: the header is the client's `bg-dark` navbar with no vertical padding, a `container-fluid` with 1rem sides and
+the one 47px logo (Plus or not), cut to its emblem below 551px rather than swapped for a second image. Signed in, the
+Manage Account and Logout links become the client's menu under the user's name, with its "Manage Account" and "Log Off"
+items; signed out, Log In and Sign Up are the client's buttons, as links styled as buttons rather than buttons inside
+links, their icons hidden below 1500px as the client's are. The site's page links (How to Play, Games...) stay off the
+account pages.
+
+## 5. Manage account, with more life
+
+- The nav goes back above the panel as a row of equal pills (four across at the page's 60rem), and the page is centred.
+- Every pill, and each page's title, has its section's icon (Font Awesome 4, hidden from screen readers): user,
+  sliders, envelope, key, link, shield, life-ring, trash. `ManageNavPages.Icon` holds the map.
+- A strip above the nav: a circle with the display name's first letter, the name with its `#number`, and the email.
+- The panel's headings have a thin orange rule under them, as section headings; blocks within a page are
+  `.manage-section`s (a darker fill, a thin border).
+- Delete Account's pill is outlined in the danger colour, and red when active.
+- Profile: the name and number on one line, `Name #1234`, as the site shows users.
+- General Settings and Email: each checkbox a switch in a bordered row, its description beneath.
+- Email: the current address as text with the ✓ as a green badge, not a disabled field.
+- Two-factor: an "Authenticator app" block and a "Recovery codes" block (the title of the codes page), with Forget
+  this browser and Disable 2FA below them; the recovery codes shown as a grid of tiles.
+- Enable Authenticator: the steps numbered in circles, the QR code on a white tile, the key in a monospace box.
+- Support Ticket: the verification code as a large monospace tile; each resolved ticket with its dates beside it.
+- External Logins: linked accounts as rows in their provider's colour with its logo.
+- Delete Account: a warning icon by "Warning!", and the password and button in their own box under the list, the same box as the other sections.
+
+No new words: everything shown is already on the pages or is their data.

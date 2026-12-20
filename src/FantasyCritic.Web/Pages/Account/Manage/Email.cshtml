@@ -6,24 +6,24 @@
     ViewData["ActivePage"] = ManageNavPages.Email;
 }
 
-<h4>@ViewData["Title"]</h4>
+<h4 class="manage-title"><i class="fa fa-fw @ManageNavPages.Icon(ViewContext)" aria-hidden="true"></i> @ViewData["Title"]</h4>
 <partial name="_StatusMessage" model="Model.StatusMessage" />
 <form id="email-form" method="post">
     <div asp-validation-summary="All" class="text-danger"></div>
+    @* The current address as text, not a field that can't be changed *@
     <div class="mb-3">
-        <label asp-for="Email"></label>
-        @if (Model.IsEmailConfirmed)
-        {
-            <div class="input-group">
-                <input asp-for="Email" class="form-control" disabled />
-                <span class="input-group-text text-success fw-bold">✓</span>
-            </div>
-        }
-        else
-        {
-            <input asp-for="Email" class="form-control" disabled />
-            <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail" class="btn btn-link">Send verification email</button>
-        }
+        <div class="current-email-label" id="current-email-label">@Html.DisplayNameFor(m => m.Email)</div>
+        <div class="current-email" aria-labelledby="current-email-label" role="group">
+            <span class="current-email-address">@Model.Email</span>
+            @if (Model.IsEmailConfirmed)
+            {
+                <span class="badge text-bg-success">✓</span>
+            }
+            else
+            {
+                <button id="email-verification" type="submit" asp-page-handler="SendVerificationEmail" class="btn btn-link p-0">Send verification email</button>
+            }
+        </div>
     </div>
     <div class="mb-3">
         <label asp-for="Input.NewEmail"></label>
@@ -33,13 +33,11 @@
     <button id="change-email-button" type="submit" asp-page-handler="ChangeEmail" class="btn btn-primary">Change email</button>
 </form>
 
-<hr />
-
-<h4>Email Settings</h4>
+<h4 class="manage-subtitle">Email Settings</h4>
 <form id="email-settings-form" method="post">
     <p class="fw-bold">What emails would you like to receive from us?</p>
-    <div class="form-check mb-3">
-        <input asp-for="Input.SendPublicBidEmails" class="form-check-input" />
+    <div class="form-check form-switch setting-row">
+        <input asp-for="Input.SendPublicBidEmails" class="form-check-input" role="switch" />
         <label asp-for="Input.SendPublicBidEmails" class="form-check-label">@Html.DisplayNameFor(m => m.Input.SendPublicBidEmails)</label>
         <div class="form-text">If you select this option, you will get one email a week at 8PM Eastern on Thursdays that lists all the games being bid on in all your leagues that have public bidding turned on.</div>
     </div>

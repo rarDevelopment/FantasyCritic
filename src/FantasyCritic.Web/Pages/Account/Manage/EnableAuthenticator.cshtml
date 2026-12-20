@@ -7,10 +7,10 @@
 }
 
 <partial name="_StatusMessage" for="StatusMessage" />
-<h4>@ViewData["Title"]</h4>
+<h4 class="manage-title"><i class="fa fa-fw @ManageNavPages.Icon(ViewContext)" aria-hidden="true"></i> @ViewData["Title"]</h4>
 <div>
     <p>To use an authenticator app go through the following steps:</p>
-    <ol class="list">
+    <ol class="manage-steps">
         <li>
             <p>
                 Download a two-factor authenticator app like Microsoft Authenticator for
@@ -22,9 +22,9 @@
             </p>
         </li>
         <li>
-            <p>Scan the QR Code or enter this key <kbd>@Model.SharedKey</kbd> into your two factor authenticator app. Spaces and casing do not matter.</p>
+            <p>Scan the QR Code or enter this key <kbd class="shared-key">@Model.SharedKey</kbd> into your two factor authenticator app. Spaces and casing do not matter.</p>
             <div class="alert alert-info">Learn how to <a href="https://go.microsoft.com/fwlink/?Linkid=852423">enable QR code generation</a>.</div>
-            <div id="qrCode"></div>
+            <div id="qrCode" class="qr-code"></div>
             <div id="qrCodeData" data-url="@Html.Raw(Model.AuthenticatorUri)"></div>
         </li>
         <li>

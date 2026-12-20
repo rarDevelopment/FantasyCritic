@@ -141,19 +141,104 @@ label:not(.form-check-label) {
     gap: 0.4rem;
 }
 
-/* Manage account: the side nav, a wrapping row of pills above the content on a phone */
+/* Manage account: a wrapping row of pills above one panel, the page centred at a width that suits its forms */
 .manage-page {
-    margin-top: 1rem;
+    max-width: 64rem;
+    margin: 1rem auto 0;
 }
 
-.manage-nav {
+/* The headings, with whose account it is beside them from md and below them on a phone */
+.manage-header {
+    display: flex;
     flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.manage-header h2,
+.manage-header h4 {
+    margin-bottom: 0.25rem;
+}
+
+.account-strip {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.account-initial {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    background-color: var(--bs-primary);
+    color: #000;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.account-strip-text {
+    min-width: 0;
+}
+
+.account-strip-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.account-strip-number,
+.account-strip-email {
+    color: #adb5bd;
+}
+
+.account-strip-email {
+    overflow-wrap: anywhere;
+}
+
+/* The pills in equal columns, as many as fit at the width of the longest, "Two-factor authentication" with its icon:
+   four at the page's full width, two on a phone */
+.manage-nav {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
     margin-bottom: 1rem;
+}
+
+.manage-nav .nav-link {
+    height: 100%;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+    text-align: center;
+}
+
+@media (max-width: 575.98px) {
+    .manage-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Delete Account's pill, outlined in the danger colour and red when chosen */
+.nav-pills .nav-link-danger {
+    border-color: var(--bs-danger);
+}
+
+.nav-pills .nav-link-danger:not(.active):hover {
+    background-color: rgba(var(--bs-danger-rgb), 0.25);
+}
+
+.nav-pills .nav-link-danger.active {
+    background-color: var(--bs-danger);
+    color: #fff;
 }
 
 /* Each page's content in one panel, its forms at a readable width */
 .manage-content > :last-child,
-.manage-content form > :last-child {
+.manage-content form > :last-child,
+.manage-content .manage-section > :last-child {
     margin-bottom: 0;
 }
 
@@ -161,8 +246,24 @@ label:not(.form-check-label) {
     margin-bottom: 1rem;
 }
 
-.manage-content .table {
-    --bs-table-bg: transparent;
+/* The page's title and its sections' headings: a thin orange rule under each */
+.manage-title,
+.manage-subtitle {
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid rgba(var(--bs-primary-rgb), 0.6);
+}
+
+.manage-title .fa {
+    color: var(--bs-primary);
+}
+
+.manage-subtitle {
+    margin-top: 2rem;
+}
+
+.manage-content > .manage-subtitle:first-child,
+.manage-content > .alert:first-child + .manage-subtitle {
+    margin-top: 0;
 }
 
 .manage-content form {
@@ -173,28 +274,257 @@ label:not(.form-check-label) {
     margin: 1.5rem 0;
 }
 
-/* Cards inside the panel, as on Support Ticket, are sections of it rather than panels of their own */
+/* A block within a page, and the cards of Support Ticket: sections of the panel rather than panels of their own */
+.manage-section,
 .manage-content .card {
     background-color: rgba(0, 0, 0, 0.25);
     border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.4rem;
+}
+
+.manage-section {
+    padding: 1rem;
+    margin-bottom: 1rem;
 }
 
 .manage-content .card:last-child {
     margin-bottom: 0 !important;
 }
 
-/* Delete Account */
+/* A row of buttons, wrapping on a phone */
+.manage-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.manage-actions form {
+    margin: 0;
+}
+
+/* Delete Account: its panel, and the confirmation under the list */
 .manage-content-danger {
     border: 2px solid var(--bs-danger);
 }
 
-/* A checkbox's description under its label, as on General Settings and Email */
+.danger-confirm {
+    padding: 1rem;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.4rem;
+}
+
+/* Profile: the display number at the end of the name's field */
+.display-number {
+    font-weight: bold;
+}
+
+/* Email: the current address, with its tick */
+.current-email-label {
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.current-email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.current-email-address {
+    overflow-wrap: anywhere;
+}
+
+/* A setting: a switch in a bordered row, its description beneath, as on General Settings and Email */
+.setting-row {
+    padding: 0.75rem 1rem 0.75rem 4rem;
+    margin-bottom: 1rem;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 0.4rem;
+}
+
+.setting-row .form-check-input {
+    margin-left: -3rem;
+    width: 2.25em;
+    height: 1.25em;
+    cursor: pointer;
+}
+
+.setting-row .form-check-label {
+    cursor: pointer;
+}
+
+.form-switch .form-check-input:checked,
+.form-check-input:checked {
+    background-color: var(--bs-primary);
+    border-color: var(--bs-primary);
+}
+
 .form-check .form-text {
-    margin-top: 0;
+    margin-top: 0.25rem;
+}
+
+/* Recovery codes as a grid of tiles */
+.recovery-codes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+    gap: 0.5rem;
+    max-width: 32rem;
 }
 
 .recovery-code {
+    padding: 0.5rem;
     font-size: 1rem;
+    text-align: center;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 0.4rem;
+}
+
+/* Enable Authenticator: the steps numbered in circles, the QR code on a white tile, the key in a monospace box */
+.manage-steps {
+    list-style: none;
+    counter-reset: step;
+    padding-left: 0;
+}
+
+.manage-steps > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 3rem;
+    margin-bottom: 1.5rem;
+}
+
+.manage-steps > li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background-color: var(--bs-primary);
+    color: #000;
+    font-weight: bold;
+}
+
+.manage-steps > li:last-child {
+    margin-bottom: 0;
+}
+
+.qr-code {
+    display: inline-block;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    background-color: #fff;
+    border-radius: 0.4rem;
+    line-height: 0;
+}
+
+.qr-code:empty {
+    display: none;
+}
+
+.shared-key {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    font-size: 1rem;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.05em;
+    overflow-wrap: anywhere;
+}
+
+/* Support Ticket: the verification code as a tile, and each resolved ticket's dates beside it */
+.verification-code-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.verification-code {
+    padding: 0.25rem 0.75rem;
+    font-family: var(--bs-font-monospace);
+    font-size: 1.75rem;
+    letter-spacing: 0.1em;
+    color: #fff;
+    background-color: rgba(0, 0, 0, 0.35);
+    border-radius: 0.4rem;
+}
+
+.ticket-timeline {
+    list-style: none;
+    padding-left: 0;
+    margin-bottom: 0;
+}
+
+.ticket-timeline-item {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-bottom: 1rem;
+}
+
+.ticket-timeline-body > :last-child {
+    margin-bottom: 0;
+}
+
+.ticket-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+@media (max-width: 575.98px) {
+    .ticket-timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+    }
+}
+
+/* External Logins: each linked account a row in its provider's colour */
+.linked-logins {
+    list-style: none;
+    padding-left: 0;
+    max-width: 32rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.linked-login {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 2px 8px 2px 2px;
+    color: #fff;
+    font-weight: bolder;
+    border-radius: 0.4rem;
+}
+
+.linked-login-name {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.linked-login .brand-logo {
+    margin-right: 0;
+}
+
+#socialLoginList .login-button {
+    width: 100%;
+    max-width: 20rem;
 }
 
 /* Buttons: bold capitals, in the theme colours, with black text on the light ones as Bootstrap picks in the client */
@@ -368,43 +698,54 @@ button.btn:not(.nav-link):not(.login-button) {
     font-size: 15px;
 }
 
-/* The header */
+/* The header, as the client's top nav (topNavBar.vue) */
 .main-navbar {
-    padding: 0;
-    margin: 0;
-    background-color: #15171a !important;
-    margin-bottom: 3px;
-    padding-bottom: 1px;
+    padding-top: 0;
+    padding-bottom: 0;
 }
 
-.main-navbar .nav-link {
-    color: var(--bs-link-color);
+.main-navbar .container-fluid {
+    padding-left: 1rem;
+    padding-right: 1rem;
 }
 
-.logo-link {
-    padding-bottom: 4px;
-}
-
-.full-logo,
-.minimal-logo {
-    height: 47px;
-    margin-left: 16px;
-}
-
-.top-nav-button {
-    margin-left: 3px;
+.main-navbar .navbar-brand {
     margin-right: 3px;
-    font-weight: bolder;
 }
 
+.main-navbar .logo {
+    height: 47px;
+}
+
+.main-navbar .user-text,
+.main-navbar .user-text:hover,
+.main-navbar .user-text:focus,
+.main-navbar .user-text.show {
+    color: var(--bs-primary);
+    text-decoration: none;
+}
+
+/* The brand orange behind a chosen dropdown item, with black text as in the client */
+.dropdown-menu {
+    --bs-dropdown-link-active-bg: #d6993a;
+    --bs-dropdown-link-active-color: #000;
+}
+
+.dropdown-item:hover {
+    text-decoration: none;
+}
+
+/* Only the emblem, the logo's first 46px, where the full logo would crowd the buttons */
 @media only screen and (max-width: 550px) {
-    .full-logo {
-        display: none;
+    .main-navbar .logo {
+        width: 46px;
+        object-fit: cover;
+        object-position: left;
     }
 }
 
-@media only screen and (min-width: 551px) {
-    .minimal-logo {
+@media only screen and (max-width: 1500px) {
+    .topnav-button-icon {
         display: none;
     }
 }

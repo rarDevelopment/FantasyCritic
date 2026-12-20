@@ -9,35 +9,42 @@
 <partial name="_StatusMessage" for="StatusMessage" />
 @if (Model.CurrentLogins?.Count > 0)
 {
-    <h4>Linked Accounts</h4>
-    <table class="table">
-        <tbody>
-            @foreach (var login in Model.CurrentLogins)
+    <h4 class="manage-title"><i class="fa fa-fw @ManageNavPages.Icon(ViewContext)" aria-hidden="true"></i> Linked Accounts</h4>
+    @* Each linked account as a row in its provider's colour, with its logo, as the Link buttons below *@
+    <ul class="linked-logins">
+        @foreach (var login in Model.CurrentLogins)
+        {
+            var provider = login.LoginProvider.ToLowerInvariant();
+            var logo = provider switch
             {
-                <tr>
-                    <td id="@($"login-provider-{login.LoginProvider}")">@login.ProviderDisplayName</td>
-                    <td>
-                        @if (Model.ShowRemoveButton)
-                        {
-                            <form id="@($"remove-login-{login.LoginProvider}")" asp-page-handler="RemoveLogin" method="post">
-                                <div>
-                                    <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
-                                    <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
-                                    <button type="submit" class="btn btn-primary" title="Remove this @login.ProviderDisplayName login from your account">Remove</button>
-                                </div>
-                            </form>
-                        }
-                        else
-                        {
-                            @: &nbsp;
-                        }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                "google" => "/img/google.svg",
+                "microsoft" => "/img/microsoft.svg",
+                "twitch" => "/img/twitch.svg",
+                "patreon" => "/img/patreon.png",
+                "discord" => "/img/discord.svg",
+                _ => null
+            };
+            <li class="linked-login login-button-@provider">
+                <span id="@($"login-provider-{login.LoginProvider}")" class="linked-login-name">
+                    @if (logo is not null)
+                    {
+                        <img src="@logo" class="brand-logo" alt="" />
+                    }
+                    @login.ProviderDisplayName
+                </span>
+                @if (Model.ShowRemoveButton)
+                {
+                    <form id="@($"remove-login-{login.LoginProvider}")" asp-page-handler="RemoveLogin" method="post">
+                        <input asp-for="@login.LoginProvider" name="LoginProvider" type="hidden" />
+                        <input asp-for="@login.ProviderKey" name="ProviderKey" type="hidden" />
+                        <button type="submit" class="btn btn-secondary btn-sm" title="Remove this @login.ProviderDisplayName login from your account">Remove</button>
+                    </form>
+                }
+            </li>
+        }
+    </ul>
 }
-<h4>Link Other Accounts</h4>
+<h4 class="manage-subtitle">Link Other Accounts</h4>
 <form id="link-login-form" asp-page-handler="LinkLogin" method="post">
     <div id="socialLoginList">
             @if (Model.GoogleLogin is not null)

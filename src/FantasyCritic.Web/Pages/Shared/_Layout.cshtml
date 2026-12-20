@@ -14,38 +14,25 @@
 </head>
 <body>
     <header>
-        <nav class="navbar navbar-expand main-navbar">
-            @if(!User.IsInRole("PlusUser"))
-            {
-                <a class="navbar-brand logo-link" href="~/">
-                    <img class="full-logo" src="/images/horizontal-logo.svg" />
-                    <img class="minimal-logo" src="/images/minimal-logo.svg" />
+        @* The client's top nav (topNavBar.vue): its height, background and logo, and its sign-in buttons or user menu *@
+        <nav class="navbar navbar-expand bg-dark main-navbar">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="~/">
+                    <img class="logo" src="@(User.IsInRole("PlusUser") ? "/images/horizontal-logo-plus.svg" : "/images/horizontal-logo.svg")" alt="Fantasy Critic" />
                 </a>
-            }
-            else
-            {
-                <a class="navbar-brand logo-link" href="~/">
-                    <img class="full-logo" src="/images/horizontal-logo-plus.svg" />
-                    <img class="minimal-logo" src="/images/minimal-logo-plus.svg" />
-                </a>
-            }
-            
-            <div class="container">
-                <div class="navbar-collapse collapse d-inline-flex flex-row-reverse">
-                    @{
-                        var result = Engine.FindView(ViewContext, "_LoginPartial", isMainPage: false);
-                    }
-                    @if (result.Success)
-                    {
-                        await Html.RenderPartialAsync("_LoginPartial");
-                    }
-                    else
-                    {
-                        throw new InvalidOperationException("The default Identity UI layout requires a partial view '_LoginPartial' " +
-                                                            "usually located at '/Pages/_LoginPartial' or at '/Views/Shared/_LoginPartial' to work. Based on your configuration " +
-                                                            $"we have looked at it in the following locations: {System.Environment.NewLine}{string.Join(System.Environment.NewLine, result.SearchedLocations)}.");
-                    }
-                </div>
+                @{
+                    var result = Engine.FindView(ViewContext, "_LoginPartial", isMainPage: false);
+                }
+                @if (result.Success)
+                {
+                    await Html.RenderPartialAsync("_LoginPartial");
+                }
+                else
+                {
+                    throw new InvalidOperationException("The default Identity UI layout requires a partial view '_LoginPartial' " +
+                                                        "usually located at '/Pages/_LoginPartial' or at '/Views/Shared/_LoginPartial' to work. Based on your configuration " +
+                                                        $"we have looked at it in the following locations: {System.Environment.NewLine}{string.Join(System.Environment.NewLine, result.SearchedLocations)}.");
+                }
             </div>
         </nav>
     </header>

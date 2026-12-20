@@ -6,10 +6,10 @@
     ViewData["ActivePage"] = ManageNavPages.PersonalData;
 }
 
-<h4>@ViewData["Title"]</h4>
+<h4 class="manage-title"><i class="fa fa-fw @ManageNavPages.Icon(ViewContext)" aria-hidden="true"></i> @ViewData["Title"]</h4>
 
 <div class="alert alert-danger">
-    <h2>Warning!</h2>
+    <h2 class="h4"><i class="fa fa-exclamation-triangle" aria-hidden="true"></i> Warning!</h2>
     <div>Deleting your account is not reversible. If you click this button, the following will occur:</div>
     <ul>
         <li>All of your Royale Publishers will be deleted.</li>
@@ -19,10 +19,10 @@
         <li>You will not be able to log in anymore.</li>
     </ul>
 </div>
-<p>If you are sure, type your password into the box below and click the button.</p>
-
-<div>
-    <form id="delete-user" method="post" class="mb-3">
+@* The confirmation in a box of its own under the list *@
+<div class="danger-confirm">
+    <p>If you are sure, type your password into the box below and click the button.</p>
+    <form id="delete-user" method="post">
         <div asp-validation-summary="All" class="text-danger"></div>
         @if (Model.RequirePassword)
         {

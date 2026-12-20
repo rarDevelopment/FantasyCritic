@@ -6,15 +6,16 @@
     ViewData["ActivePage"] = ManageNavPages.SupportTicket;
 }
 
-<h4>@ViewData["Title"]</h4>
+<h4 class="manage-title"><i class="fa fa-fw @ManageNavPages.Icon(ViewContext)" aria-hidden="true"></i> @ViewData["Title"]</h4>
 <partial name="_StatusMessage" model="Model.StatusMessage" />
 
 @if (!string.IsNullOrWhiteSpace(Model.SupportVerificationCode))
 {
     <div class="alert alert-info">
-        <h3>
-            <strong>Support verification code: <span class="font-monospace">@Model.SupportVerificationCode</span> </strong>
-        </h3>
+        <div class="verification-code-heading">
+            <strong>Support verification code:</strong>
+            <span class="verification-code">@Model.SupportVerificationCode</span>
+        </div>
         <p>
             Most of the time, I (Steve Fallon/elitefusion) help users over email or Discord. When you reach out there, you can give me this code to prove that you are the owner of the account.
         </p>
@@ -72,21 +73,25 @@ else
 
 @if (Model.ResolvedSupportTickets.Count > 0)
 {
-    <h4 class="mt-4">Resolved tickets</h4>
-    @foreach (var ticket in Model.ResolvedSupportTickets)
-    {
-        <div class="card mb-3">
-            <div class="card-body">
-                <div class="small text-muted mb-2">
-                    Opened @ticket.OpenedAtDisplay · Closed @ticket.ClosedAtDisplay
+    <h4 class="manage-subtitle">Resolved tickets</h4>
+    @* Each ticket's dates beside its issue and resolution *@
+    <ol class="ticket-timeline">
+        @foreach (var ticket in Model.ResolvedSupportTickets)
+        {
+            <li class="ticket-timeline-item">
+                <div class="ticket-timeline-dates small text-muted">
+                    <div>Opened @ticket.OpenedAtDisplay</div>
+                    <div>Closed @ticket.ClosedAtDisplay</div>
                 </div>
-                <h5 class="card-title">Your issue</h5>
-                <p class="card-text">@ticket.IssueDescription</p>
-                <h5 class="card-title">Resolution</h5>
-                <p class="card-text">@ticket.ResolutionDisplay</p>
-            </div>
-        </div>
-    }
+                <div class="ticket-timeline-body">
+                    <h5>Your issue</h5>
+                    <p>@ticket.IssueDescription</p>
+                    <h5>Resolution</h5>
+                    <p>@ticket.ResolutionDisplay</p>
+                </div>
+            </li>
+        }
+    </ol>
 }
 
 @section Scripts {

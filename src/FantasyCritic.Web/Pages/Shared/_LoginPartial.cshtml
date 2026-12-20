@@ -10,32 +10,30 @@
     }
 }
 
-<ul class="navbar-nav"> 
+@* As the client's top nav: when signed in, a menu under the user's name; when not, the Log In and Sign Up buttons *@
+<ul class="navbar-nav ms-auto">
     @if (SignInManager.IsSignedIn(User))
     {
-        <li class="nav-item">
-            <a class="nav-link" asp-page="/Account/Manage/Index" title="Manage">Manage Account (@User.Identity!.Name)</a>
-        </li>
-        <li class="nav-item">
-            <a class="nav-link" asp-page="/Account/Logout" asp-route-returnUrl="/">Logout</a>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle user-text" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">@User.Identity!.Name</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" asp-page="/Account/Manage/Index">Manage Account</a></li>
+                <li><a class="dropdown-item" asp-page="/Account/Logout" asp-route-returnUrl="/">Log Off</a></li>
+            </ul>
         </li>
     }
     else
     {
-        <li class="nav-item top-nav-button">
-            <a asp-page="/Account/Login" asp-route-returnUrl="@returnUrl" title="Login">
-                <button type="button" class="btn btn-info top-nav-button">
-                    LOG IN
-                    <i class="fa fa-sign-in" aria-hidden="true"></i>
-                </button>
+        <li class="nav-item me-2">
+            <a class="btn btn-info" asp-page="/Account/Login" asp-route-returnUrl="@returnUrl" title="Login">
+                LOG IN
+                <i class="fa fa-sign-in topnav-button-icon ms-1" aria-hidden="true"></i>
             </a>
         </li>
-        <li class="nav-item top-nav-button">
-            <a asp-page="/Account/Register" asp-route-returnUrl="@returnUrl">
-                <button type="button" class="btn btn-primary top-nav-button">
-                    SIGN UP
-                    <i class="fa fa-user-plus" aria-hidden="true"></i>
-                </button>
+        <li class="nav-item">
+            <a class="btn btn-primary" asp-page="/Account/Register" asp-route-returnUrl="@returnUrl">
+                SIGN UP
+                <i class="fa fa-user-plus topnav-button-icon ms-1" aria-hidden="true"></i>
             </a>
         </li>
     }

@@ -6,11 +6,11 @@
     ViewData["ActivePage"] = ManageNavPages.GeneralSettings;
 }
 
-<h4>@ViewData["Title"]</h4>
+<h4 class="manage-title"><i class="fa fa-fw @ManageNavPages.Icon(ViewContext)" aria-hidden="true"></i> @ViewData["Title"]</h4>
 <partial name="_StatusMessage" model="Model.StatusMessage" />
 <form id="change-settings-form" method="post">
-    <div class="form-check mb-3">
-        <input asp-for="Input.ShowDecimalPoints" class="form-check-input" />
+    <div class="form-check form-switch setting-row">
+        <input asp-for="Input.ShowDecimalPoints" class="form-check-input" role="switch" />
         <label asp-for="Input.ShowDecimalPoints" class="form-check-label">@Html.DisplayNameFor(m => m.Input.ShowDecimalPoints)</label>
         <div class="form-text">If you select this option, games on league pages will be shown with decimal points.</div>
     </div>
