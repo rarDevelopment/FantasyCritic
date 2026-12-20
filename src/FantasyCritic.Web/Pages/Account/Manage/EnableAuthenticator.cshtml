@@ -32,19 +32,15 @@
                 Once you have scanned the QR code or input the key above, your two factor authentication app will provide you
                 with a unique code. Enter the code in the confirmation box below.
             </p>
-            <div class="row">
-                <div class="col-md-6">
-                    <form id="send-code" method="post">
-                        <div class="mb-3">
-                            <label asp-for="Input.Code" class="control-label">Verification Code</label>
-                            <input asp-for="Input.Code" class="form-control" autocomplete="off" />
-                            <span asp-validation-for="Input.Code" class="text-danger"></span>
-                        </div>
-                        <button type="submit" class="btn btn-primary">Verify</button>
-                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                    </form>
+            <form id="send-code" method="post">
+                <div class="mb-3">
+                    <label asp-for="Input.Code" class="control-label">Verification Code</label>
+                    <input asp-for="Input.Code" class="form-control" autocomplete="off" />
+                    <span asp-validation-for="Input.Code" class="text-danger"></span>
                 </div>
-            </div>
+                <button type="submit" class="btn btn-primary">Verify</button>
+                <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            </form>
         </li>
     </ol>
 </div>

@@ -1,3 +1,4 @@
+@using FantasyCritic.Web.Pages.Account.Manage
 @{
     if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout is not null)
     {
@@ -7,11 +8,12 @@
     {
         Layout = "/Pages/Shared/_Layout.cshtml";
     }
+
+    var isDeletePage = ViewData["ActivePage"] as string == ManageNavPages.PersonalData;
 }
 
-<h2>Manage your account</h2>
-
-<div>
+<div class="manage-page">
+    <h2>Manage your account</h2>
     <h4>Change your account settings</h4>
     <hr />
     <div class="row">
@@ -19,7 +21,9 @@
             <partial name="_ManageNav" />
         </div>
         <div class="col-md-9">
-            @RenderBody()
+            <div class="text-well manage-content @(isDeletePage ? "manage-content-danger" : "")">
+                @RenderBody()
+            </div>
         </div>
     </div>
 </div>

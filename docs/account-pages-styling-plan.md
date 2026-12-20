@@ -54,6 +54,12 @@ headings go; the subheadings ("Enter your email.") move into the panel.
 - Each page's content in a panel, its forms at a readable width.
 - Delete Account's panel edged in the danger colour.
 
+As built: `Manage/_Layout.cshtml` puts every page's body in one `.text-well.manage-content`, and adds
+`manage-content-danger` when the active page is Delete Account, so the pages themselves only lose their
+`row`/`col-md-6` wrappers: forms are capped at 32rem instead. The nav is `flex-md-column`, a wrapping row below md.
+The General Settings and Email checkboxes become `form-check`s with their description as `form-text` under the label.
+Support Ticket's cards become sections of the panel (a darker fill and a thin border), not panels of their own.
+
 ## 4. The header
 
 - The logo bar matched to the client's top nav: its height, background and the logo's size, with the Manage Account,

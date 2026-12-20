@@ -38,10 +38,8 @@
     </table>
 }
 <h4>Link Other Accounts</h4>
-<hr />
 <form id="link-login-form" asp-page-handler="LinkLogin" method="post">
     <div id="socialLoginList">
-        <p>
             @if (Model.GoogleLogin is not null)
             {
                 <div>
@@ -92,6 +90,5 @@
                     </button>
                 </div>
             }
-        </p>
     </div>
 </form>

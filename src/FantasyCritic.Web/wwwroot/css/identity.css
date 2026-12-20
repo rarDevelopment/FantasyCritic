@@ -141,6 +141,62 @@ label:not(.form-check-label) {
     gap: 0.4rem;
 }
 
+/* Manage account: the side nav, a wrapping row of pills above the content on a phone */
+.manage-page {
+    margin-top: 1rem;
+}
+
+.manage-nav {
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+/* Each page's content in one panel, its forms at a readable width */
+.manage-content > :last-child,
+.manage-content form > :last-child {
+    margin-bottom: 0;
+}
+
+.manage-content h4 {
+    margin-bottom: 1rem;
+}
+
+.manage-content .table {
+    --bs-table-bg: transparent;
+}
+
+.manage-content form {
+    max-width: 32rem;
+}
+
+.manage-content hr {
+    margin: 1.5rem 0;
+}
+
+/* Cards inside the panel, as on Support Ticket, are sections of it rather than panels of their own */
+.manage-content .card {
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.manage-content .card:last-child {
+    margin-bottom: 0 !important;
+}
+
+/* Delete Account */
+.manage-content-danger {
+    border: 2px solid var(--bs-danger);
+}
+
+/* A checkbox's description under its label, as on General Settings and Email */
+.form-check .form-text {
+    margin-top: 0;
+}
+
+.recovery-code {
+    font-size: 1rem;
+}
+
 /* Buttons: bold capitals, in the theme colours, with black text on the light ones as Bootstrap picks in the client */
 a.btn,
 input.btn,
