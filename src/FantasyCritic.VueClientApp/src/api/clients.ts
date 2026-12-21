@@ -40,7 +40,8 @@ let antiforgeryToken: Promise<string> | null = null;
 
 // The Manage Account API wants an antiforgery token in a header on everything but a GET. The token belongs to the
 // signed-in user, and signing in or out reloads the page, so one fetch lasts the page's life. A failed fetch is retried.
-function getAntiforgeryToken(): Promise<string> {
+// External Logins puts it in its form, as linking a login is a real form post.
+export function getAntiforgeryToken(): Promise<string> {
   if (!antiforgeryToken) {
     antiforgeryToken = new AccountManageClient('', http).antiforgeryToken().then(
       (answer) => answer.requestToken,

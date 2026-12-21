@@ -239,14 +239,36 @@ declare module 'vue-router/auto-routes' {
       '/manage-account',
       Record<never, never>,
       Record<never, never>,
+      | 'manageAccountDeleteAccount'
+      | 'manageAccountDisable2fa'
       | 'manageAccountEmail'
+      | 'manageAccountEnableAuthenticator'
+      | 'manageAccountExternalLogins'
       | 'manageAccountGeneralSettings'
+      | 'manageAccountGenerateRecoveryCodes'
       | 'manageAccountPassword'
       | 'manageAccountProfile'
+      | 'manageAccountResetAuthenticator'
+      | 'manageAccountSupportTicket'
+      | 'manageAccountTwoFactorAuthentication'
     >,
     'manageAccountProfile': RouteRecordInfo<
       'manageAccountProfile',
       '/manage-account',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountDeleteAccount': RouteRecordInfo<
+      'manageAccountDeleteAccount',
+      '/manage-account/delete-account',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountDisable2fa': RouteRecordInfo<
+      'manageAccountDisable2fa',
+      '/manage-account/disable-2fa',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -258,6 +280,20 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    'manageAccountEnableAuthenticator': RouteRecordInfo<
+      'manageAccountEnableAuthenticator',
+      '/manage-account/enable-authenticator',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountExternalLogins': RouteRecordInfo<
+      'manageAccountExternalLogins',
+      '/manage-account/external-logins',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     'manageAccountGeneralSettings': RouteRecordInfo<
       'manageAccountGeneralSettings',
       '/manage-account/general-settings',
@@ -265,9 +301,37 @@ declare module 'vue-router/auto-routes' {
       Record<never, never>,
       | never
     >,
+    'manageAccountGenerateRecoveryCodes': RouteRecordInfo<
+      'manageAccountGenerateRecoveryCodes',
+      '/manage-account/generate-recovery-codes',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     'manageAccountPassword': RouteRecordInfo<
       'manageAccountPassword',
       '/manage-account/password',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountResetAuthenticator': RouteRecordInfo<
+      'manageAccountResetAuthenticator',
+      '/manage-account/reset-authenticator',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountSupportTicket': RouteRecordInfo<
+      'manageAccountSupportTicket',
+      '/manage-account/support-ticket',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountTwoFactorAuthentication': RouteRecordInfo<
+      'manageAccountTwoFactorAuthentication',
+      '/manage-account/two-factor-authentication',
       Record<never, never>,
       Record<never, never>,
       | never
@@ -632,10 +696,18 @@ declare module 'vue-router/auto-routes' {
     'src/pages/manage-account.vue': {
       routes:
         | '/manage-account'
+        | 'manageAccountDeleteAccount'
+        | 'manageAccountDisable2fa'
         | 'manageAccountEmail'
+        | 'manageAccountEnableAuthenticator'
+        | 'manageAccountExternalLogins'
         | 'manageAccountGeneralSettings'
+        | 'manageAccountGenerateRecoveryCodes'
         | 'manageAccountPassword'
         | 'manageAccountProfile'
+        | 'manageAccountResetAuthenticator'
+        | 'manageAccountSupportTicket'
+        | 'manageAccountTwoFactorAuthentication'
       views:
         | 'default'
       pathParamNames:
@@ -649,9 +721,41 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'src/pages/manage-account/delete-account.vue': {
+      routes:
+        | 'manageAccountDeleteAccount'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/disable-2fa.vue': {
+      routes:
+        | 'manageAccountDisable2fa'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/manage-account/email.vue': {
       routes:
         | 'manageAccountEmail'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/enable-authenticator.vue': {
+      routes:
+        | 'manageAccountEnableAuthenticator'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/external-logins.vue': {
+      routes:
+        | 'manageAccountExternalLogins'
       views:
         | never
       pathParamNames:
@@ -665,9 +769,41 @@ declare module 'vue-router/auto-routes' {
       pathParamNames:
         | never
     }
+    'src/pages/manage-account/generate-recovery-codes.vue': {
+      routes:
+        | 'manageAccountGenerateRecoveryCodes'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
     'src/pages/manage-account/password.vue': {
       routes:
         | 'manageAccountPassword'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/reset-authenticator.vue': {
+      routes:
+        | 'manageAccountResetAuthenticator'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/support-ticket.vue': {
+      routes:
+        | 'manageAccountSupportTicket'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/two-factor-authentication.vue': {
+      routes:
+        | 'manageAccountTwoFactorAuthentication'
       views:
         | never
       pathParamNames:

@@ -5,14 +5,10 @@
   <nav aria-labelledby="manage-account-heading">
     <ul class="nav nav-pills manage-account-nav">
       <li v-for="section in sections" :key="section.text" class="nav-item">
-        <router-link v-if="section.route" :to="section.route" class="nav-link" exact-active-class="active">
+        <router-link :to="{ name: section.route }" class="nav-link" :class="{ active: isCurrent(section) }" :aria-current="isCurrent(section) ? 'page' : undefined">
           <font-awesome-icon :icon="section.icon" fixed-width aria-hidden="true" />
           {{ section.text }}
         </router-link>
-        <a v-else :href="section.href" class="nav-link">
-          <font-awesome-icon :icon="section.icon" fixed-width aria-hidden="true" />
-          {{ section.text }}
-        </a>
       </li>
     </ul>
   </nav>
@@ -21,7 +17,7 @@
 
 <script lang="ts">
 import { defineComponent } from 'vue';
-import type { RouteLocationRaw } from 'vue-router';
+import type { RouteRecordName } from 'vue-router';
 
 import { accountManageClient, ApiException } from '@/api/clients';
 
@@ -31,12 +27,22 @@ definePage({
   }
 });
 
+type ManageAccountRouteName =
+  | 'manageAccountProfile'
+  | 'manageAccountGeneralSettings'
+  | 'manageAccountEmail'
+  | 'manageAccountPassword'
+  | 'manageAccountExternalLogins'
+  | 'manageAccountTwoFactorAuthentication'
+  | 'manageAccountSupportTicket'
+  | 'manageAccountDeleteAccount';
+
 interface ManageAccountSection {
   text: string;
   icon: string;
-  // A section that's a client page yet has a route; the rest are still the server's Razor pages until they move.
-  route?: RouteLocationRaw;
-  href?: string;
+  route: ManageAccountRouteName;
+  // The pages reached from the section's own, under which its pill stays active
+  subpages?: RouteRecordName[];
 }
 
 export default defineComponent({
@@ -46,22 +52,37 @@ export default defineComponent({
     };
   },
   computed: {
+    currentRouteName(): RouteRecordName | undefined {
+      return this.$route.name;
+    },
     sections(): ManageAccountSection[] {
       const sections: ManageAccountSection[] = [
-        { text: 'Profile', icon: 'user', route: { name: 'manageAccountProfile' } },
-        { text: 'General Settings', icon: 'sliders', route: { name: 'manageAccountGeneralSettings' } },
-        { text: 'Email', icon: 'envelope', route: { name: 'manageAccountEmail' } },
-        { text: 'Password', icon: 'key', route: { name: 'manageAccountPassword' } }
+        { text: 'Profile', icon: 'user', route: 'manageAccountProfile' },
+        { text: 'General Settings', icon: 'sliders', route: 'manageAccountGeneralSettings' },
+        { text: 'Email', icon: 'envelope', route: 'manageAccountEmail' },
+        { text: 'Password', icon: 'key', route: 'manageAccountPassword' }
       ];
       if (this.hasExternalLogins) {
-        sections.push({ text: 'External logins', icon: 'link', href: '/Account/Manage/ExternalLogins' });
+        sections.push({ text: 'External logins', icon: 'link', route: 'manageAccountExternalLogins' });
       }
       sections.push(
-        { text: 'Two-factor authentication', icon: 'shield-halved', href: '/Account/Manage/TwoFactorAuthentication' },
-        { text: 'Support Ticket', icon: 'life-ring', href: '/Account/Manage/SupportTicket' },
-        { text: 'Delete Account', icon: 'trash', href: '/Account/Manage/DeletePersonalData' }
+        {
+          text: 'Two-factor authentication',
+          icon: 'shield-halved',
+          route: 'manageAccountTwoFactorAuthentication',
+          subpages: ['manageAccountEnableAuthenticator', 'manageAccountDisable2fa', 'manageAccountResetAuthenticator', 'manageAccountGenerateRecoveryCodes']
+        },
+        { text: 'Support Ticket', icon: 'life-ring', route: 'manageAccountSupportTicket' },
+        { text: 'Delete Account', icon: 'trash', route: 'manageAccountDeleteAccount' }
       );
       return sections;
+    }
+  },
+  methods: {
+    // The router marks only the exact page; a section's pill is also current on the pages reached from it
+    isCurrent(section: ManageAccountSection): boolean {
+      const current = this.currentRouteName;
+      return current !== undefined && (section.route === current || (section.subpages?.includes(current) ?? false));
     }
   },
   async created() {

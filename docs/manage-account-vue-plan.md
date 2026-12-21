@@ -104,6 +104,16 @@ Each step is built, tested and committed alone, then reviewed before the next.
    account strip and subtitle aren't carried over. UI tests (`ManageAccountTests`) cover the pills and each save.
 4. **The rest of the Vue pages.** Two-factor (enable with the QR code, disable, reset, recovery codes, forget this
    browser), External Logins, Support Ticket, Delete Account.
+   *As built:* each Razor page is a page under `/manage-account/`: `two-factor-authentication`, `enable-authenticator`,
+   `disable-2fa`, `reset-authenticator`, `generate-recovery-codes`, `external-logins`, `support-ticket` and
+   `delete-account` (ShowRecoveryCodes has no page: the codes show in place on the page that made them, from
+   `components/manageAccount/recoveryCodes.vue`). Every pill is now a client link, and the Two-factor pill stays current
+   on its sub-pages. A status message that followed a redirect travels as `?outcome=` and the page drops it from the URL
+   once shown, as TempData forgot it. The QR code is `components/generic/qrCode.vue`, an SVG drawn with
+   `qrcode-generator` (Kazuhiko Arase's, the generator inside the old `qrcorejs`); it's hidden from screen readers, as
+   the key beside it says the same. External Logins posts a real form with the token from `getAntiforgeryToken()`.
+   Resolved tickets show their times in the reader's own zone, like the rest of the client, not Eastern. `Totp` moved
+   to IntegrationTestSupport so the UI tests can turn 2FA on.
 5. **The switch.** Point every link at the new route (top nav, `_LoginPartial`, the invite form, the Discord Bot page,
    the public bid email, the Discord bot), add the redirects from the old URLs, delete the Razor Manage pages,
    `ManageNavPages` and the Manage block of `identity.css`, drop `ExternalLoginFailure`'s Razor branch (a failed link
