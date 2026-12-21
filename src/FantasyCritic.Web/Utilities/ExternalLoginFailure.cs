@@ -12,8 +12,8 @@ namespace FantasyCritic.Web.Utilities;
 /// A signed-in user was linking a login from Manage Account; anyone else was logging in.
 /// </summary>
 /// <remarks>
-/// A link started from the Vue page returns to it with the outcome in the query string; one started from the Razor page
-/// returns there with a message. Which page started it shows in where the sign-in was to return.
+/// A failed link returns to the External Logins page with the outcome in the query string, a failed sign-in to the
+/// Login page with a message.
 /// </remarks>
 public static class ExternalLoginFailure
 {
@@ -27,28 +27,17 @@ public static class ExternalLoginFailure
 
         var applicationCookie = await httpContext.AuthenticateAsync(IdentityConstants.ApplicationScheme);
         bool linkingLogin = applicationCookie.Succeeded;
-
-        var tempData = httpContext.RequestServices.GetRequiredService<ITempDataDictionaryFactory>().GetTempData(httpContext);
-        bool linkStartedFromVuePage = context.Properties?.RedirectUri == AccountLinkLoginController.CallbackPath;
-        if (linkingLogin && linkStartedFromVuePage)
+        if (linkingLogin)
         {
             context.Response.Redirect(AccountLinkLoginController.ResultUrl(AccountLinkLoginController.Outcome.Failed, context.Scheme.Name));
             context.HandleResponse();
             return;
         }
 
-        if (linkingLogin)
-        {
-            tempData["StatusMessage"] = $"Error: Linking your {providerName} account was cancelled or could not be completed. Please try again.";
-            context.Response.Redirect("/Account/Manage/ExternalLogins");
-        }
-        else
-        {
-            tempData["ErrorMessage"] = $"Signing in with {providerName} was cancelled or could not be completed. Please try again.";
-            context.Response.Redirect("/Account/Login");
-        }
-
+        var tempData = httpContext.RequestServices.GetRequiredService<ITempDataDictionaryFactory>().GetTempData(httpContext);
+        tempData["ErrorMessage"] = $"Signing in with {providerName} was cancelled or could not be completed. Please try again.";
         tempData.Save();
+        context.Response.Redirect("/Account/Login");
         context.HandleResponse();
     }
 }

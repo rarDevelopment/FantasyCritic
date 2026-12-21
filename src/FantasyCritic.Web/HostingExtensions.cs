@@ -354,6 +354,7 @@ public static class HostingExtensions
         app.MapRazorPages();
         app.MapHub<UpdateHub>("/updatehub");
         app.MapDevSignIn();
+        app.MapManageAccountRedirects();
 
         app.MapFallbackToFile("index.html", new StaticFileOptions()
         {

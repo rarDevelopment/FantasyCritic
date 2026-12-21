@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using System.Net;
+using System.Linq;
 using System.Threading.Tasks;
 using FantasyCritic.ApiClient;
 using FantasyCritic.IntegrationTests.Helpers;
@@ -7,28 +7,57 @@ using NUnit.Framework;
 
 namespace FantasyCritic.IntegrationTests.Tests.Account;
 
+/// <summary>A ticket support closes shows among the user's resolved tickets, with support's notes if it left any.</summary>
 [TestFixture]
 public class SupportTicketResolvedHistoryTests : IntegrationTestBase
 {
-    private const string SupportTicketPath = "/account/manage/supportticket";
-
     [Test]
-    public async Task ClosedSupportTicket_ResolutionNotes_AppearOnUserSupportTicketPage()
+    public async Task ClosedSupportTicket_ResolutionNotes_AppearInTheUsersResolvedTickets()
     {
         var issueDescription = "I cannot log in to my account anymore.";
         var resolutionNotes = "Your account email has been verified. You should be able to log in now.";
+        using var userSession = await NewUserWithTicketAsync(issueDescription);
 
-        var (email, password, _) = NewUser();
-        using var userSession = new ApiSession(Factory);
-        await userSession.RegisterAsync(email, password, NewUser().displayName);
+        await CloseTicketAsAdminAsync(userSession, resolutionNotes);
+        var tickets = await userSession.AccountManage.SupportTicketsAsync();
 
-        await OpenSupportTicketViaRazorPageAsync(userSession, issueDescription);
+        using (Assert.EnterMultipleScope())
+        {
+            Assert.That(tickets.ActiveTicket, Is.Null);
+            Assert.That(tickets.ResolvedTickets, Has.Count.EqualTo(1));
+            Assert.That(tickets.ResolvedTickets.Single().IssueDescription, Is.EqualTo(issueDescription));
+            Assert.That(tickets.ResolvedTickets.Single().ResolutionNotes, Is.EqualTo(resolutionNotes));
+        }
+    }
 
+    [Test]
+    public async Task ClosedSupportTicket_WithNoResolutionNotes_HasNoNotes()
+    {
+        using var userSession = await NewUserWithTicketAsync("Please reset my two-factor authentication setup.");
+
+        await CloseTicketAsAdminAsync(userSession, null);
+        var tickets = await userSession.AccountManage.SupportTicketsAsync();
+
+        Assert.That(tickets.ResolvedTickets.Single().ResolutionNotes, Is.Null.Or.Empty,
+            "The page shows its empty-state message for a ticket without notes.");
+    }
+
+    private async Task<ApiSession> NewUserWithTicketAsync(string issueDescription)
+    {
+        var (email, password, displayName) = NewUser();
+        var session = new ApiSession(Factory);
+        await session.RegisterAsync(email, password, displayName);
+        await session.UseAccountManageAntiforgeryAsync();
+        await session.AccountManage.OpenSupportTicketAsync(new SupportTicketIssueRequest { IssueDescription = issueDescription });
+        return session;
+    }
+
+    private async Task CloseTicketAsAdminAsync(ApiSession userSession, string? resolutionNotes)
+    {
         var me = await userSession.Account.CurrentUserAsync();
 
         using var adminSession = new ApiSession(Factory);
         await LoginAsLocalAdminAsync(adminSession);
-
         var activeTickets = await adminSession.Admin.GetActiveSupportTicketsAsync();
         var ticket = FindTicketForUser(activeTickets, me.UserID);
 
@@ -37,56 +66,6 @@ public class SupportTicketResolvedHistoryTests : IntegrationTestBase
             SupportTicketID = ticket.SupportTicketID,
             ResolutionNotes = resolutionNotes,
         });
-
-        var pageResponse = await userSession.GetAsync(SupportTicketPath);
-        var html = await pageResponse.Content.ReadAsStringAsync();
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(pageResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
-            Assert.That(html, Does.Contain("Resolved tickets"),
-                "User support ticket page should include a resolved tickets section.");
-            Assert.That(html, Does.Contain(resolutionNotes),
-                "Admin resolution notes should be visible on the user support ticket page.");
-            Assert.That(html, Does.Contain(issueDescription),
-                "The original issue description should appear in the resolved ticket entry.");
-        }
-    }
-
-    [Test]
-    public async Task ClosedSupportTicket_WithNoResolutionNotes_ShowsEmptyStateMessage()
-    {
-        var issueDescription = "Please reset my two-factor authentication setup.";
-
-        var (email, password, displayName) = NewUser();
-        using var userSession = new ApiSession(Factory);
-        await userSession.RegisterAsync(email, password, displayName);
-
-        await OpenSupportTicketViaRazorPageAsync(userSession, issueDescription);
-
-        var me = await userSession.Account.CurrentUserAsync();
-
-        using var adminSession = new ApiSession(Factory);
-        await LoginAsLocalAdminAsync(adminSession);
-
-        var activeTickets = await adminSession.Admin.GetActiveSupportTicketsAsync();
-        var ticket = FindTicketForUser(activeTickets, me.UserID);
-
-        await adminSession.Admin.CloseSupportTicketAsync(new CloseSupportTicketRequest
-        {
-            SupportTicketID = ticket.SupportTicketID,
-            ResolutionNotes = null,
-        });
-
-        var pageResponse = await userSession.GetAsync(SupportTicketPath);
-        var html = await pageResponse.Content.ReadAsStringAsync();
-
-        using (Assert.EnterMultipleScope())
-        {
-            Assert.That(pageResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
-            Assert.That(html, Does.Contain("No resolution notes provided."),
-                "Closed tickets without admin notes should show the empty-state resolution message.");
-        }
     }
 
     private static SupportTicketAdminListEntryViewModel FindTicketForUser(
@@ -102,23 +81,5 @@ public class SupportTicketResolvedHistoryTests : IntegrationTestBase
         }
 
         throw new AssertionException($"Expected an active support ticket for user {userID}.");
-    }
-
-    private static async Task OpenSupportTicketViaRazorPageAsync(ApiSession session, string issueDescription)
-    {
-        var getResponse = await session.GetAsync(SupportTicketPath);
-        _ = await getResponse.Content.ReadAsStringAsync();
-        Assert.That(getResponse.StatusCode, Is.EqualTo(HttpStatusCode.OK));
-
-        var token = await session.GetPageAntiForgeryTokenAsync(SupportTicketPath);
-
-        var postResponse = await session.PostFormAsync(SupportTicketPath, new Dictionary<string, string>
-        {
-            ["Input.IssueDescription"] = issueDescription,
-            ["__RequestVerificationToken"] = token,
-        });
-
-        Assert.That(postResponse.StatusCode, Is.AnyOf(HttpStatusCode.Redirect, HttpStatusCode.Found),
-            "Opening a support ticket should redirect back to the page.");
     }
 }

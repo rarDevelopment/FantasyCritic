@@ -65,7 +65,7 @@ public class TopAvailableGamesCommand : InteractionModuleBase<SocketInteractionC
             await FollowupAsync(embed: _discordFormatter.BuildErrorEmbedWithUserFooter(
                 "Error Getting Top Available Games",
                 $"No Fantasy Critic User Found. You must link your Discord account to Fantasy Critic to use this command. " +
-                $"You can do so [here]({new Uri(_baseUri, "/Account/Manage")}).",
+                $"You can do so [here]({new Uri(_baseUri, "/manage-account/external-logins")}).",
                 Context.User));
             return;
         }
@@ -78,7 +78,7 @@ public class TopAvailableGamesCommand : InteractionModuleBase<SocketInteractionC
             await FollowupAsync(embed: _discordFormatter.BuildErrorEmbedWithUserFooter(
                 "Error Getting Top Available Games",
                 $"No Fantasy Critic Publisher Found. You must link your Discord account to Fantasy Critic to use this command. " +
-                $"You can do so [here]({new Uri(_baseUri, "/Account/Manage")}).",
+                $"You can do so [here]({new Uri(_baseUri, "/manage-account/external-logins")}).",
                 Context.User));
             return;
         }
@@ -176,7 +176,7 @@ public class TopAvailableGamesCommand : InteractionModuleBase<SocketInteractionC
             await FollowupAsync(embed: _discordFormatter.BuildErrorEmbedWithUserFooter(
                 "Error Getting Top Available Games",
                 $"No Fantasy Critic User Found. You must link your Discord account to Fantasy Critic to use this command. " +
-                $"You can do so [here]({new Uri(_baseUri, "/Account/Manage")}).",
+                $"You can do so [here]({new Uri(_baseUri, "/manage-account/external-logins")}).",
                 Context.User));
             return;
         }
@@ -189,7 +189,7 @@ public class TopAvailableGamesCommand : InteractionModuleBase<SocketInteractionC
             await FollowupAsync(embed: _discordFormatter.BuildErrorEmbedWithUserFooter(
                 "Error Getting Top Available Games",
                 $"No Fantasy Critic Publisher Found. You must link your Discord account to Fantasy Critic to use this command. " +
-                $"You can do so [here]({new Uri(_baseUri, "/Account/Manage")}).",
+                $"You can do so [here]({new Uri(_baseUri, "/manage-account/external-logins")}).",
                 Context.User));
             return;
         }
@@ -254,7 +254,7 @@ public class TopAvailableGamesCommand : InteractionModuleBase<SocketInteractionC
             await FollowupAsync(embed: _discordFormatter.BuildErrorEmbedWithUserFooter(
                 "Error Getting Top Available Games",
                 $"No Fantasy Critic User Found. You must link your Discord account to Fantasy Critic to use this command. " +
-                $"You can do so [here]({new Uri(_baseUri, "/Account/Manage")}).",
+                $"You can do so [here]({new Uri(_baseUri, "/manage-account/external-logins")}).",
                 Context.User));
             return;
         }
@@ -267,7 +267,7 @@ public class TopAvailableGamesCommand : InteractionModuleBase<SocketInteractionC
             await FollowupAsync(embed: _discordFormatter.BuildErrorEmbedWithUserFooter(
                 "Error Getting Top Available Games",
                 $"No Fantasy Critic Publisher Found. You must link your Discord account to Fantasy Critic to use this command. " +
-                $"You can do so [here]({new Uri(_baseUri, "/Account/Manage")}).",
+                $"You can do so [here]({new Uri(_baseUri, "/manage-account/external-logins")}).",
                 Context.User));
             return;
         }
@@ -325,7 +325,7 @@ public class TopAvailableGamesCommand : InteractionModuleBase<SocketInteractionC
             await FollowupAsync(embed: _discordFormatter.BuildErrorEmbedWithUserFooter(
                 "Error Getting Top Available Games",
                 $"No Fantasy Critic User Found. You must link your Discord account to Fantasy Critic to use this command. " +
-                $"You can do so [here]({new Uri(_baseUri, "/Account/Manage")}).",
+                $"You can do so [here]({new Uri(_baseUri, "/manage-account/external-logins")}).",
                 Context.User));
             return;
         }
@@ -338,7 +338,7 @@ public class TopAvailableGamesCommand : InteractionModuleBase<SocketInteractionC
             await FollowupAsync(embed: _discordFormatter.BuildErrorEmbedWithUserFooter(
                 "Error Getting Top Available Games",
                 $"No Fantasy Critic Publisher Found. You must link your Discord account to Fantasy Critic to use this command. " +
-                $"You can do so [here]({new Uri(_baseUri, "/Account/Manage")}).",
+                $"You can do so [here]({new Uri(_baseUri, "/manage-account/external-logins")}).",
                 Context.User));
             return;
         }

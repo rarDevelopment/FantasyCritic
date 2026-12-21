@@ -74,7 +74,7 @@
             <template #button-content>
               <span class="user-text">{{ userInfo.displayName }}</span>
             </template>
-            <b-dropdown-item href="/Account/Manage">Manage Account</b-dropdown-item>
+            <b-dropdown-item :to="{ name: 'manageAccountProfile' }">Manage Account</b-dropdown-item>
             <b-dropdown-item href="/Account/Logout">Log Off</b-dropdown-item>
           </b-nav-item-dropdown>
           <template v-else>

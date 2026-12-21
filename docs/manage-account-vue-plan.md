@@ -119,6 +119,13 @@ Each step is built, tested and committed alone, then reviewed before the next.
    `ManageNavPages` and the Manage block of `identity.css`, drop `ExternalLoginFailure`'s Razor branch (a failed link
    then always goes to the new page), and update the tests that used the Razor pages
    (`DevSignInTests`, `NavigationTests`). Add UI tests for the new pages.
+   *As built:* `ManageAccountRedirects` answers every GET under `/Account/Manage` with a 301 to its client page
+   (ChangePassword and SetPassword both to `password`, ShowRecoveryCodes to `two-factor-authentication`, anything
+   unknown to `/manage-account`), dropping the query string. The Discord bot's "link your account" replies now go
+   straight to `external-logins`; the invite form keeps a plain link, as it sits in a modal. The Razor pages' `qr.js`
+   and `qrcorejs` went with them. Of the Manage block of `identity.css`, only the orange ticked box (Login's Remember
+   me) stays, with the site's pills, which nothing else used, gone too. `SupportTicketResolvedHistoryTests` now read
+   the tickets from the API; `ManageAccountRedirectTests` cover each old URL.
 
 The Razor pages keep working until step 5, so steps 1 to 4 can ship without changing anything users see.
 

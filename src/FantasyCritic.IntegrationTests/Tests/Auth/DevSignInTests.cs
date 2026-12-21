@@ -1,7 +1,7 @@
 using System;
-using System.Collections.Generic;
 using System.Net;
 using System.Threading.Tasks;
+using FantasyCritic.ApiClient;
 using FantasyCritic.IntegrationTests.Helpers;
 using Microsoft.AspNetCore.Mvc.Testing;
 using NUnit.Framework;
@@ -40,14 +40,8 @@ public class DevSignInTests : IntegrationTestBase
         await session.RegisterAsync(email, password, displayName);
         var userId = (await session.Account.CurrentUserAsync()).UserID;
 
-        const string deletePage = "/Account/Manage/DeletePersonalData";
-        var token = await session.GetPageAntiForgeryTokenAsync(deletePage);
-        var deleteResponse = await session.PostFormAsync(deletePage, new Dictionary<string, string>
-        {
-            ["Input.Password"] = password,
-            ["__RequestVerificationToken"] = token,
-        });
-        Assert.That(deleteResponse.StatusCode, Is.EqualTo(HttpStatusCode.Redirect), "Deleting the account should redirect home.");
+        await session.UseAccountManageAntiforgeryAsync();
+        await session.AccountManage.DeleteAccountAsync(new DeleteAccountRequest { Password = password });
 
         using var freshSession = new ApiSession(Factory);
         await freshSession.SignInAsAsync(userId);

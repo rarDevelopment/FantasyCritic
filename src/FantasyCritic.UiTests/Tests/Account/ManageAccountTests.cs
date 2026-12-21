@@ -52,6 +52,22 @@ public sealed class ManageAccountTests : UiTestBase
     }
 
     [Test]
+    public async Task TheTopNavAndOldUrlsLeadHere()
+    {
+        var user = await NewUserAsync();
+        var page = await NewSignedInPageAsync(user, "/about");
+
+        await page.GetByRole(AriaRole.Navigation).GetByRole(AriaRole.Button, new() { Name = user.DisplayName }).ClickAsync();
+        await page.GetByRole(AriaRole.Menuitem, new() { Name = "Manage Account" }).ClickAsync();
+        await Expect(Ui.Heading(page, "Profile")).ToBeVisibleAsync();
+        await Expect(page).ToHaveURLAsync(new Regex("/manage-account$"));
+
+        await page.GotoAsync("/Account/Manage/Email");
+        await Expect(Ui.Heading(page, "Manage Email")).ToBeVisibleAsync();
+        await Expect(page).ToHaveURLAsync(new Regex("/manage-account/email$"));
+    }
+
+    [Test]
     public async Task ChangingTheDisplayNameUpdatesTheTopNav()
     {
         var user = await NewUserAsync();

@@ -133,7 +133,7 @@ public sealed class NavigationTests : UiTestBase
 
         await nav.GetByRole(AriaRole.Button, new() { Name = user.DisplayName }).ClickAsync();
         await Expect(manageAccount).ToBeVisibleAsync();
-        await Expect(manageAccount).ToHaveAttributeAsync("href", "/Account/Manage");
+        await Expect(manageAccount).ToHaveAttributeAsync("href", "/manage-account");
         await Expect(page.GetByRole(AriaRole.Menuitem, new() { Name = "Log Off" })).ToHaveAttributeAsync("href", "/Account/Logout");
     }
 

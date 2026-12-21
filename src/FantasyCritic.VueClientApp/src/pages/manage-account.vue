@@ -105,4 +105,21 @@ export default defineComponent({
   gap: 0.25rem;
   margin-bottom: 1rem;
 }
+
+/* On a phone, the pills in two equal columns rather than ragged rows */
+@media (max-width: 575.98px) {
+  .manage-account-nav {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .manage-account-nav .nav-link {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    text-align: center;
+  }
+}
 </style>
