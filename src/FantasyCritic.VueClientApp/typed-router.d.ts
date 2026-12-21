@@ -234,6 +234,44 @@ declare module 'vue-router/auto-routes' {
       { leagueid: ParamValue<false>, year: ParamValue<false> },
       | never
     >,
+    '/manage-account': RouteRecordInfo<
+      '/manage-account',
+      '/manage-account',
+      Record<never, never>,
+      Record<never, never>,
+      | 'manageAccountEmail'
+      | 'manageAccountGeneralSettings'
+      | 'manageAccountPassword'
+      | 'manageAccountProfile'
+    >,
+    'manageAccountProfile': RouteRecordInfo<
+      'manageAccountProfile',
+      '/manage-account',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountEmail': RouteRecordInfo<
+      'manageAccountEmail',
+      '/manage-account/email',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountGeneralSettings': RouteRecordInfo<
+      'manageAccountGeneralSettings',
+      '/manage-account/general-settings',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
+    'manageAccountPassword': RouteRecordInfo<
+      'manageAccountPassword',
+      '/manage-account/password',
+      Record<never, never>,
+      Record<never, never>,
+      | never
+    >,
     'manageDrafts': RouteRecordInfo<
       'manageDrafts',
       '/manage-drafts/:leagueid/:year',
@@ -586,6 +624,50 @@ declare module 'vue-router/auto-routes' {
     'src/pages/league.vue': {
       routes:
         | 'league'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account.vue': {
+      routes:
+        | '/manage-account'
+        | 'manageAccountEmail'
+        | 'manageAccountGeneralSettings'
+        | 'manageAccountPassword'
+        | 'manageAccountProfile'
+      views:
+        | 'default'
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/index.vue': {
+      routes:
+        | 'manageAccountProfile'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/email.vue': {
+      routes:
+        | 'manageAccountEmail'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/general-settings.vue': {
+      routes:
+        | 'manageAccountGeneralSettings'
+      views:
+        | never
+      pathParamNames:
+        | never
+    }
+    'src/pages/manage-account/password.vue': {
+      routes:
+        | 'manageAccountPassword'
       views:
         | never
       pathParamNames:

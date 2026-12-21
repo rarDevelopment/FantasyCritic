@@ -96,6 +96,12 @@ Each step is built, tested and committed alone, then reviewed before the next.
 3. **The first Vue pages.** The Manage layout (heading and nav) and Profile, General Settings, Email, Password.
    After saving a display name or settings, the auth store reloads the current user so the rest of the site sees the
    change.
+   *As built:* `pages/manage-account.vue` is the layout (the heading and the pills, a `nav` named by the heading) with
+   `manage-account/index.vue` (Profile, at `/manage-account`), `general-settings.vue`, `email.vue` and `password.vue`
+   (Change or Set, by whether the account has a password). Pills for sections that haven't moved yet link to their
+   Razor pages; External logins shows only when the site has providers or the user has a login. `accountManageClient`
+   fetches the antiforgery token once and sends it on every non-GET. Words are the Razor pages' own; the identity.css
+   account strip and subtitle aren't carried over. UI tests (`ManageAccountTests`) cover the pills and each save.
 4. **The rest of the Vue pages.** Two-factor (enable with the QR code, disable, reset, recovery codes, forget this
    browser), External Logins, Support Ticket, Delete Account.
 5. **The switch.** Point every link at the new route (top nav, `_LoginPartial`, the invite form, the Discord Bot page,

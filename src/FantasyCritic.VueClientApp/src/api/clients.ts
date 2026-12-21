@@ -1,5 +1,6 @@
 import {
   AccountClient,
+  AccountManageClient,
   ActionRunnerClient,
   AdminClient,
   ApiException,
@@ -34,6 +35,37 @@ const http = {
   }
 };
 
+const antiforgeryHeaderName = 'X-XSRF-TOKEN';
+let antiforgeryToken: Promise<string> | null = null;
+
+// The Manage Account API wants an antiforgery token in a header on everything but a GET. The token belongs to the
+// signed-in user, and signing in or out reloads the page, so one fetch lasts the page's life. A failed fetch is retried.
+function getAntiforgeryToken(): Promise<string> {
+  if (!antiforgeryToken) {
+    antiforgeryToken = new AccountManageClient('', http).antiforgeryToken().then(
+      (answer) => answer.requestToken,
+      (error) => {
+        antiforgeryToken = null;
+        throw error;
+      }
+    );
+  }
+  return antiforgeryToken;
+}
+
+const antiforgeryHttp = {
+  async fetch(url: RequestInfo, init?: RequestInit): Promise<Response> {
+    const method = (init?.method ?? 'GET').toUpperCase();
+    if (method === 'GET') {
+      return http.fetch(url, init);
+    }
+
+    const headers = new Headers(init?.headers);
+    headers.set(antiforgeryHeaderName, await getAntiforgeryToken());
+    return http.fetch(url, { ...init, headers });
+  }
+};
+
 export function isNoAnswer(error: unknown): boolean {
   return error instanceof ApiException && error.status === noAnswerStatus;
 }
@@ -43,6 +75,7 @@ function createClient<T>(Client: new (baseUrl?: string, fetcher?: typeof http) =
 }
 
 export const accountClient = createClient(AccountClient);
+export const accountManageClient = new AccountManageClient('', antiforgeryHttp);
 export const actionRunnerClient = createClient(ActionRunnerClient);
 export const adminClient = createClient(AdminClient);
 export const combinedDataClient = createClient(CombinedDataClient);

@@ -57,6 +57,8 @@ import {
   faIcons,
   faIdBadge,
   faInfoCircle,
+  faKey,
+  faLifeRing,
   faLink,
   faLinkSlash,
   faList,
@@ -84,6 +86,7 @@ import {
   faScrewdriverWrench,
   faScroll,
   faShareAlt,
+  faShieldHalved,
   faSignInAlt,
   faSlash,
   faSliders,
@@ -230,7 +233,10 @@ library.add(
   faIdBadge,
   faUserXmark,
   faHand,
-  faRss
+  faRss,
+  faKey,
+  faShieldHalved,
+  faLifeRing
 );
 
 export { FontAwesomeIcon, FontAwesomeLayers, FontAwesomeLayersText };

@@ -53,6 +53,11 @@ export const useAuthStore = defineStore('auth', {
         );
       }
       return this.loadPromise;
+    },
+    // After the user changes their account, so the rest of the site sees the change
+    reloadUser(): Promise<void> {
+      this.loadPromise = null;
+      return this.ensureUserLoaded();
     }
   }
 });
