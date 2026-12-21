@@ -573,11 +573,7 @@ public class AccountManageController : FantasyCriticController
     private Task<FantasyCriticUser?> GetSignedInUser() => _userManager.GetUserAsync(User);
 
     /// <summary>Drops the session's copy of the user and their roles, so the next request reads the change.</summary>
-    private void ClearCachedUser()
-    {
-        HttpContext.Session.Remove("current-user");
-        HttpContext.Session.Remove("current-user-roles");
-    }
+    private void ClearCachedUser() => CurrentUserSessionCache.Clear(HttpContext.Session);
 
     /// <summary>A login can go only if the account keeps another way to sign in: a password, or another login.</summary>
     private async Task<bool> CanRemoveALogin(FantasyCriticUser user, IList<UserLoginInfo> currentLogins) =>

@@ -18,8 +18,11 @@ public abstract class IntegrationTestBase
     [OneTimeSetUp]
     public void BaseOneTimeSetUp()
     {
-        Factory = new FantasyCriticWebApplicationFactory();
+        Factory = CreateFactory();
     }
+
+    /// <summary>The fixture's app. Override for a fixture that needs the host set up differently.</summary>
+    protected virtual FantasyCriticWebApplicationFactory CreateFactory() => new();
 
     [OneTimeTearDown]
     public void BaseOneTimeTearDown()

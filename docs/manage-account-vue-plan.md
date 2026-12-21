@@ -83,6 +83,16 @@ Each step is built, tested and committed alone, then reviewed before the next.
    that's off) are `STEVEWRITES`. `ApiSession.UseAccountManageAntiforgeryAsync` sends the token in tests.
 2. **External login linking.** The challenge and callback endpoints, `ExternalLoginFailure` pointed at the new page,
    and integration tests for the callback's outcomes.
+   *As built:* `AccountLinkLoginController`, outside the generated clients: `POST api/AccountManage/LinkLogin` (a form
+   with `provider` and `__RequestVerificationToken`; an unknown provider is a 400) and
+   `GET api/AccountManage/LinkLoginCallback`. Both end at `/manage-account/external-logins?outcome=added|not-added|failed`,
+   with `&provider=<scheme name>` on a failure so the page can name it from its own list: no words travel in the URL.
+   The callback no longer throws when there's no sign-in of the user's own (it answers `failed`). After linking it
+   refreshes the cookie and clears the session copy of the user, so a new Plus role shows at once.
+   `ExternalLoginFailure` sends a failed link to the new page only when the link was started there (the sign-in was to
+   return to the new callback); otherwise it keeps the Razor page's behaviour until step 5. Tests run the real chain
+   of redirects through a fake provider (`FakeExternalLoginHandler`, in its own `ExternalLoginWebApplicationFactory`),
+   including the login-CSRF case: a sign-in one user started, finished in another user's browser, links to neither.
 3. **The first Vue pages.** The Manage layout (heading and nav) and Profile, General Settings, Email, Password.
    After saving a display name or settings, the auth store reloads the current user so the rest of the site sees the
    change.
@@ -90,7 +100,8 @@ Each step is built, tested and committed alone, then reviewed before the next.
    browser), External Logins, Support Ticket, Delete Account.
 5. **The switch.** Point every link at the new route (top nav, `_LoginPartial`, the invite form, the Discord Bot page,
    the public bid email, the Discord bot), add the redirects from the old URLs, delete the Razor Manage pages,
-   `ManageNavPages` and the Manage block of `identity.css`, and update the tests that used the Razor pages
+   `ManageNavPages` and the Manage block of `identity.css`, drop `ExternalLoginFailure`'s Razor branch (a failed link
+   then always goes to the new page), and update the tests that used the Razor pages
    (`DevSignInTests`, `NavigationTests`). Add UI tests for the new pages.
 
 The Razor pages keep working until step 5, so steps 1 to 4 can ship without changing anything users see.
