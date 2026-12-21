@@ -30,6 +30,7 @@ public sealed class ApiSession : IDisposable
         League = new LeagueClient(baseUrl, _client);
         LeagueManager = new LeagueManagerClient(baseUrl, _client);
         Account = new AccountClient(baseUrl, _client);
+        AccountManage = new AccountManageClient(baseUrl, _client);
         Game = new GameClient(baseUrl, _client);
         Admin = new AdminClient(baseUrl, _client);
         General = new GeneralClient(baseUrl, _client);
@@ -45,6 +46,12 @@ public sealed class ApiSession : IDisposable
     public LeagueClient League { get; }
     public LeagueManagerClient LeagueManager { get; }
     public AccountClient Account { get; }
+
+    /// <summary>
+    /// The Manage Account actions. Every action but a GET needs the antiforgery header: call
+    /// <see cref="UseAccountManageAntiforgeryAsync"/> once signed in.
+    /// </summary>
+    public AccountManageClient AccountManage { get; }
     public GameClient Game { get; }
     public AdminClient Admin { get; }
     public GeneralClient General { get; }
@@ -145,6 +152,28 @@ public sealed class ApiSession : IDisposable
             throw new InvalidOperationException($"SignInAsAsync for {userId} failed with {(int)response.StatusCode}.");
         }
     }
+
+    /// <summary>
+    /// Fetches the signed-in user's antiforgery token and sends it with every later request, as the client app does
+    /// for the Manage Account actions. Call it again after signing in as someone else: the token is the user's.
+    /// </summary>
+    public async Task UseAccountManageAntiforgeryAsync()
+    {
+        var token = await AccountManage.AntiforgeryTokenAsync();
+        SetAntiforgeryHeader(token.RequestToken);
+    }
+
+    /// <summary>Sends <paramref name="requestToken"/> as the antiforgery header from now on; null stops sending one.</summary>
+    public void SetAntiforgeryHeader(string? requestToken)
+    {
+        _client.DefaultRequestHeaders.Remove(AntiforgeryHeaderName);
+        if (requestToken is not null)
+        {
+            _client.DefaultRequestHeaders.Add(AntiforgeryHeaderName, requestToken);
+        }
+    }
+
+    public const string AntiforgeryHeaderName = "X-XSRF-TOKEN";
 
     public Task<HttpResponseMessage> GetAsync(string path)
         => _client.GetAsync(path);

@@ -201,6 +201,8 @@ public static class HostingExtensions
             .AddControllersAsServices();
 
         services.AddRazorPages();
+        // The Manage Account API takes its antiforgery token in this header, as the Razor forms take theirs in a field.
+        services.AddAntiforgery(options => options.HeaderName = "X-XSRF-TOKEN");
         services.AddSignalR();
         services.AddSingleton<UpdateHubConnections>();
 

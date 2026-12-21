@@ -1,0 +1,107 @@
+# Manage Account: from Razor Pages to the Vue client
+
+The Manage Account pages (`Pages/Account/Manage`) move into the Vue client as ordinary pages, backed by new API
+endpoints. The sign-in pages (Login, Register, password reset, email confirmation, 2FA login, external login, Logout)
+stay Razor.
+
+## Decisions
+
+- **Look:** the new pages are built from the client's own components and styles (`text-well`, bootstrap-vue-next forms,
+  the client's pills), with the nav as pills along the top. Nothing from `identity.css`'s Manage styles is carried over; that block is deleted
+  at the end.
+- **Words:** every label, button, message and status text is moved over verbatim from the Razor pages and their page
+  models (the `StatusMessage` strings included). Anything that needs new words gets `STEVEWRITES`.
+- **URL:** the pages move to a new client route, `/manage-account/...`, and the server answers the old
+  `/Account/Manage/...` URLs with a permanent redirect to the matching new one. Those old URLs are in the public bid
+  emails, the Discord bot's replies, the invite form, the Discord Bot page and people's bookmarks, so they must keep
+  working. `/Account` then stays wholly the server's (the dev server proxies it there).
+- **Validation:** the rules (required, lengths, matching passwords, email format, Identity's password rules) stay on
+  the server in the request models. The client may check them too, for speed, but the server decides.
+
+## Security
+
+These are the account's most sensitive actions, so the API must be at least as safe as the Razor forms.
+
+- **Cross-site requests (CSRF).** Today every Manage form carries an antiforgery token. The rest of the API carries
+  none: it relies on JSON bodies (a cross-site form can't send `application/json` without a CORS preflight, and no
+  other origin is allowed) and the cookie's `SameSite=Lax`. That is sound, but moving password, 2FA, login and delete
+  actions onto it would lower their protection from two layers to one. **Fix:** the new account controller requires
+  an antiforgery token in a request header (`X-XSRF-TOKEN`) as well, issued by an endpoint the client calls first.
+  Every action takes a JSON body, never form fields. The one real form post left (linking an external login, below)
+  validates a token in the form.
+- **Only the signed-in user, always.** Every endpoint loads the user from the cookie (`GetUserAsync(User)`); no
+  endpoint takes a user id. Requests that name a login to remove are checked against that user's own logins.
+- **Secrets never cached or kept.** The authenticator key and recovery codes go out only in responses marked
+  `Cache-Control: no-store`, are never put in the Pinia store, and are gone when the page is left, as today.
+- **Sessions.** Password, login and authenticator changes keep calling `RefreshSignInAsync`, which reissues the cookie
+  on the API response exactly as on the Razor post. Deleting the account signs out on the server, then the client
+  reloads the site.
+
+### Gaps that exist today
+
+Found while reading the page models. Not caused by the move, but the move is the time to decide.
+
+| Gap | Today | Decision |
+|---|---|---|
+| Removing your last way to sign in | Only the page hides the Remove button; the server would remove a login that leaves no password and no other login | **Fixed in the API:** the server refuses it |
+| Delete Account's password check | Unlimited attempts; doesn't count toward lockout | Left as is for now (see the end) |
+| Disable 2FA, Reset Authenticator, Remove Login | No password needed | Left as is for now (see the end) |
+| Email links' host | Built from the request's Host header | Unchanged by the move (see the end) |
+
+## What depends on server rendering, and the fix
+
+| Feature | Why it's tied to the server | Fix | Compromised? |
+|---|---|---|---|
+| **Linking an external login** (Google, Discord...) | OAuth is a chain of full-page redirects: a POST that challenges the provider, then the provider's redirect back to a callback that adds the login | Keep two small server endpoints, not Razor pages: a form POST (a real page navigation, with an antiforgery token) that issues the challenge, and the callback, which adds the login, refreshes the Patreon role and redirects to `/manage-account/external-logins` with the outcome in the query string. `ExternalLoginFailure` redirects there too | No |
+| **Status messages after a save** ("Your password has been changed.") | Carried across the redirect in TempData | The API answers with the outcome; the page shows the same message | No |
+| **Recovery codes shown once** | Generated on a POST, passed to ShowRecoveryCodes through TempData, so a refresh drops them | The POST's response carries the codes; the page shows them in place. A refresh drops them, as now | No |
+| **Change Password vs Set Password** | The server redirects to whichever applies | The API says whether the user has a password; the client shows the right form | No |
+| **QR code** | `qr.js` and `qrcorejs` from the Razor layout | A QR component in the client. It needs a QR library: either an npm package (a new dependency) or a port of the existing `qrcorejs` | No |
+| **Display number popover** | Bootstrap's popover started by the Razor layout | The client's own popover or tooltip component | No |
+| **External Logins shown only when providers exist** | Read from the server's schemes when rendering | The API lists the providers that are set up | No |
+| **Pages that work without JavaScript** | Razor forms post without it | None: the client needs JavaScript, as the rest of the site already does | **Yes, minor.** The Manage pages stop working with JavaScript off |
+| **The page models' error pages** (Disable 2FA and Generate Recovery Codes throw when 2FA is off) | Server exceptions become 500 pages | The API answers 400 with a reason and the client shows it; the buttons are hidden in that state anyway | No, an improvement |
+
+Nothing found needs server rendering to keep working or to stay secure. The only feature that loses anything is
+working with JavaScript off.
+
+## Steps
+
+Each step is built, tested and committed alone, then reviewed before the next.
+
+1. **The account API.** An `AccountManageController` (or new actions on `AccountController`): reading the account
+   (display name and number, email and whether confirmed, email and general settings, has password, logins,
+   providers, 2FA state, support tickets) and one action per Razor post. It uses request and response models,
+   server-side validation, the antiforgery header check, no-store on secrets, and the gaps fix above. Integration
+   tests for each action, including CSRF rejection, another user's login, and removing the last login. Regenerate
+   the NSwag clients.
+   *As built:* `AccountManageController` at `api/AccountManage/*`, with `[AutoValidateAntiforgeryToken]` (the header is
+   `X-XSRF-TOKEN`, from `GET AntiforgeryToken`) and no-store on every answer. Removing a login names only the provider:
+   the provider key never leaves the server. Making the authenticator key is a POST (`AuthenticatorSetup`), since it
+   can change the account. Changes clear the base controller's session copy of the user, so `CurrentUser` sees them.
+   A handful of error answers for states the pages never offer (changing a password you don't have, disabling 2FA
+   that's off) are `STEVEWRITES`. `ApiSession.UseAccountManageAntiforgeryAsync` sends the token in tests.
+2. **External login linking.** The challenge and callback endpoints, `ExternalLoginFailure` pointed at the new page,
+   and integration tests for the callback's outcomes.
+3. **The first Vue pages.** The Manage layout (heading and nav) and Profile, General Settings, Email, Password.
+   After saving a display name or settings, the auth store reloads the current user so the rest of the site sees the
+   change.
+4. **The rest of the Vue pages.** Two-factor (enable with the QR code, disable, reset, recovery codes, forget this
+   browser), External Logins, Support Ticket, Delete Account.
+5. **The switch.** Point every link at the new route (top nav, `_LoginPartial`, the invite form, the Discord Bot page,
+   the public bid email, the Discord bot), add the redirects from the old URLs, delete the Razor Manage pages,
+   `ManageNavPages` and the Manage block of `identity.css`, and update the tests that used the Razor pages
+   (`DevSignInTests`, `NavigationTests`). Add UI tests for the new pages.
+
+The Razor pages keep working until step 5, so steps 1 to 4 can ship without changing anything users see.
+
+## Left open
+
+Gaps that exist today and that this work deliberately doesn't close. Each could be its own change later.
+
+- **Delete Account's password check has no limit.** Wrong passwords can be tried without end, and they don't count
+  toward lockout.
+- **Disabling 2FA, resetting the authenticator and removing a login need no password.** A signed-in session alone is
+  enough, so anyone at an unlocked, signed-in browser can do them.
+- **Email links take their host from the request.** The confirmation and change-email links are built from the Host
+  header rather than a configured address.
