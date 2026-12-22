@@ -188,7 +188,7 @@ public class AccountManageController : FantasyCriticController
 
         if (!await _userManager.HasPasswordAsync(user))
         {
-            return BadRequest("STEVEWRITES");
+            return BadRequest("Account has no password.");
         }
 
         var result = await _userManager.ChangePasswordAsync(user, request.OldPassword, request.NewPassword);
@@ -215,7 +215,7 @@ public class AccountManageController : FantasyCriticController
 
         if (await _userManager.HasPasswordAsync(user))
         {
-            return BadRequest("STEVEWRITES");
+            return BadRequest("Account has a password already.");
         }
 
         var result = await _userManager.AddPasswordAsync(user, request.NewPassword);
@@ -281,7 +281,7 @@ public class AccountManageController : FantasyCriticController
 
         if (string.IsNullOrEmpty(unformattedKey))
         {
-            return BadRequest("STEVEWRITES");
+            return BadRequest("Key was not provided.");
         }
 
         var email = await _userManager.GetEmailAsync(user);
@@ -333,7 +333,7 @@ public class AccountManageController : FantasyCriticController
 
         if (!await _userManager.GetTwoFactorEnabledAsync(user))
         {
-            return BadRequest("STEVEWRITES");
+            return BadRequest("Two Factor Authentication is already disabled.");
         }
 
         var result = await _userManager.SetTwoFactorEnabledAsync(user, false);
@@ -376,7 +376,7 @@ public class AccountManageController : FantasyCriticController
 
         if (!await _userManager.GetTwoFactorEnabledAsync(user))
         {
-            return BadRequest("STEVEWRITES");
+            return BadRequest("Two Factor Authentication is disabled.");
         }
 
         var recoveryCodes = await _userManager.GenerateNewTwoFactorRecoveryCodesAsync(user, RecoveryCodeCount);
