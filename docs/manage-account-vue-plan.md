@@ -126,6 +126,13 @@ Each step is built, tested and committed alone, then reviewed before the next.
    and `qrcorejs` went with them. Of the Manage block of `identity.css`, only the orange ticked box (Login's Remember
    me) stays, with the site's pills, which nothing else used, gone too. `SupportTicketResolvedHistoryTests` now read
    the tickets from the API; `ManageAccountRedirectTests` cover each old URL.
+6. **Log Off in one click.** Added after step 5. The Razor Logout page only showed a button that posted its form, so
+   logging off took two clicks and a page. Replace it with `AccountLogoutController` at the same path: a POST signs
+   out and redirects home, checking the antiforgery token only while someone is signed in (an expired sign-in has
+   nobody to log out, so it goes home rather than failing); a GET, from old bookmarks, just goes home. The client's
+   Log Off posts a hidden form with the token from `getAntiforgeryToken()`, and the Razor menu posts its own form.
+   The full page load resets the client. Logout stays a POST so another site can't log a user out. `LogoutTests`
+   and two `NavigationTests` cover it.
 
 The Razor pages keep working until step 5, so steps 1 to 4 can ship without changing anything users see.
 

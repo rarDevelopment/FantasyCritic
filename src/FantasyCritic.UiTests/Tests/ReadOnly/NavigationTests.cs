@@ -134,7 +134,34 @@ public sealed class NavigationTests : UiTestBase
         await nav.GetByRole(AriaRole.Button, new() { Name = user.DisplayName }).ClickAsync();
         await Expect(manageAccount).ToBeVisibleAsync();
         await Expect(manageAccount).ToHaveAttributeAsync("href", "/manage-account");
-        await Expect(page.GetByRole(AriaRole.Menuitem, new() { Name = "Log Off" })).ToHaveAttributeAsync("href", "/Account/Logout");
+        await Expect(page.GetByRole(AriaRole.Menuitem, new() { Name = "Log Off" })).ToBeVisibleAsync();
+    }
+
+    [Test]
+    public async Task LogOffSignsOutInOneClick()
+    {
+        var user = await NewUserAsync();
+        var page = await NewSignedInPageAsync(user, "/about");
+        var nav = page.GetByRole(AriaRole.Navigation);
+
+        await nav.GetByRole(AriaRole.Button, new() { Name = user.DisplayName }).ClickAsync();
+        await page.GetByRole(AriaRole.Menuitem, new() { Name = "Log Off" }).ClickAsync();
+
+        await Expect(page).ToHaveURLAsync(new Regex("^[^?#]*://[^/]+/$"));
+        await Expect(Ui.LinkButton(nav, "Log In")).ToBeVisibleAsync();
+    }
+
+    [Test]
+    public async Task LogOffOnTheServersPagesSignsOutInOneClick()
+    {
+        var user = await NewUserAsync();
+        var page = await NewSignedInPageAsync(user, "/Account/AccessDenied");
+
+        await page.GetByRole(AriaRole.Button, new() { Name = user.DisplayName }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Log Off" }).ClickAsync();
+
+        await Expect(page).ToHaveURLAsync(new Regex("^[^?#]*://[^/]+/$"));
+        await Expect(Ui.LinkButton(page.GetByRole(AriaRole.Navigation), "Log In")).ToBeVisibleAsync();
     }
 
     [Test]

@@ -75,7 +75,7 @@
               <span class="user-text">{{ userInfo.displayName }}</span>
             </template>
             <b-dropdown-item :to="{ name: 'manageAccountProfile' }">Manage Account</b-dropdown-item>
-            <b-dropdown-item href="/Account/Logout">Log Off</b-dropdown-item>
+            <b-dropdown-item @click="logOff">Log Off</b-dropdown-item>
           </b-nav-item-dropdown>
           <template v-else>
             <li class="d-flex mb-2 mb-md-0 me-md-2">
@@ -94,6 +94,10 @@
         </b-navbar-nav>
       </b-collapse>
     </b-navbar>
+    <!-- Log Off posts this: the server signs out and sends the browser home, whose full load resets the client -->
+    <form ref="logOffForm" method="post" action="/Account/Logout" class="d-none">
+      <input ref="logOffToken" type="hidden" name="__RequestVerificationToken" />
+    </form>
   </header>
 </template>
 
@@ -101,6 +105,7 @@
 import { defineComponent } from 'vue';
 import { mapState } from 'pinia';
 
+import { getAntiforgeryToken } from '@/api/clients';
 import { useAuthStore } from '@/store/authStore';
 
 export default defineComponent({
@@ -122,6 +127,12 @@ export default defineComponent({
   },
   beforeUnmount() {
     this.watchers.headerResize?.disconnect();
+  },
+  methods: {
+    async logOff(): Promise<void> {
+      (this.$refs.logOffToken as HTMLInputElement).value = await getAntiforgeryToken();
+      (this.$refs.logOffForm as HTMLFormElement).submit();
+    }
   }
 });
 </script>
