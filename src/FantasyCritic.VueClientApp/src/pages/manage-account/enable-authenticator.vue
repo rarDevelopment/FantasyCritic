@@ -24,10 +24,6 @@
             <kbd>{{ setup.sharedKey }}</kbd>
             into your two factor authenticator app. Spaces and casing do not matter.
           </p>
-          <b-alert variant="info" :model-value="true">
-            Learn how to
-            <a href="https://go.microsoft.com/fwlink/?Linkid=852423">enable QR code generation</a>.
-          </b-alert>
           <qrCode :text="setup.authenticatorUri" class="mb-3" />
         </li>
         <li>

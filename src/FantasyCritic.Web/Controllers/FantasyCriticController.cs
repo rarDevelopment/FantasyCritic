@@ -37,7 +37,7 @@ public abstract class FantasyCriticController : ControllerBase
             return Result.Success(_currentUser);
         }
 
-        var sessionUserString = HttpContext.Session.GetString("current-user");
+        var sessionUserString = HttpContext.Session.GetString(CurrentUserSessionCache.UserKey);
         if (!string.IsNullOrWhiteSpace(sessionUserString))
         {
             var deserialized = JsonSerializer.Deserialize<FantasyCriticUserEntity>(sessionUserString, FantasyCriticJsonOptions.Default);
@@ -56,7 +56,7 @@ public abstract class FantasyCriticController : ControllerBase
 
         var serializable = new FantasyCriticUserEntity(currentUser);
         var jsonString = JsonSerializer.Serialize(serializable, FantasyCriticJsonOptions.Default);
-        HttpContext.Session.SetString("current-user", jsonString);
+        HttpContext.Session.SetString(CurrentUserSessionCache.UserKey, jsonString);
 
         _currentUser = currentUser;
         return Result.Success(currentUser);

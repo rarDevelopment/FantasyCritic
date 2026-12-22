@@ -8,10 +8,10 @@
     <template v-else-if="status">
       <h3>Authenticator app</h3>
       <div class="text-well manage-account-actions">
-        <b-button v-if="!status.hasAuthenticator" id="enable-authenticator" :to="{ name: 'manageAccountEnableAuthenticator' }" variant="secondary">Add authenticator app</b-button>
+        <b-button v-if="!status.hasAuthenticator" id="enable-authenticator" :to="{ name: 'manageAccountEnableAuthenticator' }" variant="secondary">Add Authenticator App</b-button>
         <template v-else>
-          <b-button id="enable-authenticator" :to="{ name: 'manageAccountEnableAuthenticator' }" variant="secondary">Setup authenticator app</b-button>
-          <b-button id="reset-authenticator" :to="{ name: 'manageAccountResetAuthenticator' }" variant="secondary">Reset authenticator app</b-button>
+          <b-button id="enable-authenticator" :to="{ name: 'manageAccountEnableAuthenticator' }" variant="secondary">Set Up Authenticator App</b-button>
+          <b-button id="reset-authenticator" :to="{ name: 'manageAccountResetAuthenticator' }" variant="secondary">Reset Authenticator App</b-button>
         </template>
       </div>
 
@@ -40,11 +40,11 @@
               <router-link :to="{ name: 'manageAccountGenerateRecoveryCodes' }">generate a new set of recovery codes</router-link>.
             </p>
           </b-alert>
-          <b-button :to="{ name: 'manageAccountGenerateRecoveryCodes' }" variant="secondary">Reset recovery codes</b-button>
+          <b-button :to="{ name: 'manageAccountGenerateRecoveryCodes' }" variant="secondary">Reset Recovery Codes</b-button>
         </div>
 
         <div class="manage-account-actions">
-          <b-button v-if="status.isMachineRemembered" variant="secondary" :disabled="submit.isBusy" @click="forgetBrowser">Forget this browser</b-button>
+          <b-button v-if="status.isMachineRemembered" variant="secondary" :disabled="submit.isBusy" @click="forgetBrowser">Forget This Browser</b-button>
           <b-button :to="{ name: 'manageAccountDisable2fa' }" variant="secondary">Disable 2FA</b-button>
         </div>
       </template>

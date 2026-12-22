@@ -8,10 +8,13 @@ namespace FantasyCritic.Web.Controllers;
 /// </summary>
 public static class CurrentUserSessionCache
 {
+    public const string UserKey = "current-user";
+    public const string RolesKey = "current-user-roles";
+
     /// <summary>Drops the copy, so the next request reads the user and their roles afresh.</summary>
     public static void Clear(ISession session)
     {
-        session.Remove("current-user");
-        session.Remove("current-user-roles");
+        session.Remove(UserKey);
+        session.Remove(RolesKey);
     }
 }

@@ -63,11 +63,11 @@ export default defineComponent({
         { text: 'Password', icon: 'key', route: 'manageAccountPassword' }
       ];
       if (this.hasExternalLogins) {
-        sections.push({ text: 'External logins', icon: 'link', route: 'manageAccountExternalLogins' });
+        sections.push({ text: 'External Logins', icon: 'link', route: 'manageAccountExternalLogins' });
       }
       sections.push(
         {
-          text: 'Two-factor authentication',
+          text: 'Two-Factor Authentication',
           icon: 'shield-halved',
           route: 'manageAccountTwoFactorAuthentication',
           subpages: ['manageAccountEnableAuthenticator', 'manageAccountDisable2fa', 'manageAccountResetAuthenticator', 'manageAccountGenerateRecoveryCodes']

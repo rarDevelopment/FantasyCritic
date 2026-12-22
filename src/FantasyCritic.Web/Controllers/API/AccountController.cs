@@ -28,7 +28,7 @@ public class AccountController : FantasyCriticController
         var currentUser = currentUserResult.Value;
 
         IList<string> userRoles;
-        var sessionUserRoles = HttpContext.Session.GetString("current-user-roles");
+        var sessionUserRoles = HttpContext.Session.GetString(CurrentUserSessionCache.RolesKey);
         if (!string.IsNullOrWhiteSpace(sessionUserRoles))
         {
             userRoles = JsonSerializer.Deserialize<string[]>(sessionUserRoles)!;
@@ -37,7 +37,7 @@ public class AccountController : FantasyCriticController
         {
             userRoles = await _userManager.GetRolesAsync(currentUser);
             var jsonString = JsonSerializer.Serialize(userRoles);
-            HttpContext.Session.SetString("current-user-roles", jsonString);
+            HttpContext.Session.SetString(CurrentUserSessionCache.RolesKey, jsonString);
         }
 
         FantasyCriticUserViewModel vm = new FantasyCriticUserViewModel(currentUser, userRoles);

@@ -29,9 +29,9 @@
               <label for="issue-description" class="form-label">What do you need help with?</label>
               <textarea id="issue-description" v-model="issueDescription" class="form-control" rows="4"></textarea>
             </div>
-            <b-button type="submit" variant="primary" :disabled="submit.isBusy">Update issue</b-button>
+            <b-button type="submit" variant="primary" :disabled="submit.isBusy">Update Issue</b-button>
           </form>
-          <b-button id="close-support-ticket" variant="warning" class="mt-3" :disabled="submit.isBusy" @click="closeTicket">Close support ticket</b-button>
+          <b-button id="close-support-ticket" variant="warning" class="mt-3" :disabled="submit.isBusy" @click="closeTicket">Close Support Ticket</b-button>
         </div>
         <b-alert v-else variant="secondary" :model-value="true">This ticket was opened by support staff, so issue edits and closing are handled by support.</b-alert>
       </template>
@@ -45,7 +45,7 @@
             <label for="issue-description" class="form-label">What do you need help with?</label>
             <textarea id="issue-description" v-model="issueDescription" class="form-control" rows="4"></textarea>
           </div>
-          <b-button type="submit" variant="primary" :disabled="submit.isBusy">Open support ticket</b-button>
+          <b-button type="submit" variant="primary" :disabled="submit.isBusy">Open Support Ticket</b-button>
         </form>
       </div>
 

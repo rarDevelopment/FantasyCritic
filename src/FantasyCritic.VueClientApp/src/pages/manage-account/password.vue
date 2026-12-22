@@ -19,7 +19,7 @@
           <label for="confirm-password" class="form-label">Confirm new password</label>
           <input id="confirm-password" v-model="confirmPassword" type="password" autocomplete="new-password" class="form-control" />
         </div>
-        <b-button type="submit" variant="primary" :disabled="submit.isBusy">Update password</b-button>
+        <b-button type="submit" variant="primary" :disabled="submit.isBusy">Update Password</b-button>
       </form>
     </div>
     <div v-else-if="hasPassword === false" class="text-well">
@@ -33,7 +33,7 @@
           <label for="confirm-password" class="form-label">Confirm new password</label>
           <input id="confirm-password" v-model="confirmPassword" type="password" autocomplete="new-password" class="form-control" />
         </div>
-        <b-button type="submit" variant="primary" :disabled="submit.isBusy">Set password</b-button>
+        <b-button type="submit" variant="primary" :disabled="submit.isBusy">Set Password</b-button>
       </form>
     </div>
   </section>

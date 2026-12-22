@@ -13,14 +13,14 @@
             <div role="group" aria-labelledby="current-email-label">
               {{ settings.email }}
               <b-badge v-if="settings.emailConfirmed" variant="success" class="ms-1">✓</b-badge>
-              <b-button v-else variant="link" class="p-0 ms-1 align-baseline" :disabled="submit.isBusy" @click="sendVerificationEmail">Send verification email</b-button>
+              <b-button v-else variant="link" class="p-0 ms-1 align-baseline" :disabled="submit.isBusy" @click="sendVerificationEmail">Send Verification Email</b-button>
             </div>
           </div>
           <div class="mb-3">
             <label for="new-email" class="form-label">New email</label>
             <input id="new-email" v-model="newEmail" type="email" class="form-control" />
           </div>
-          <b-button type="submit" variant="primary" :disabled="submit.isBusy">Change email</b-button>
+          <b-button type="submit" variant="primary" :disabled="submit.isBusy">Change Email</b-button>
         </form>
       </div>
 
@@ -34,7 +34,7 @@
               If you select this option, you will get one email a week at 8PM Eastern on Thursdays that lists all the games being bid on in all your leagues that have public bidding turned on.
             </div>
           </div>
-          <b-button type="submit" variant="primary" :disabled="submit.isBusy">Change email settings</b-button>
+          <b-button type="submit" variant="primary" :disabled="submit.isBusy">Change Email Settings</b-button>
         </form>
       </div>
     </template>

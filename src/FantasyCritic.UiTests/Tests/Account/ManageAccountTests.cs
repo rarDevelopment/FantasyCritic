@@ -34,10 +34,10 @@ public sealed class ManageAccountTests : UiTestBase
         await Expect(nav.GetByRole(AriaRole.Link, new() { Name = "Password" })).ToHaveClassAsync(new Regex(@"\bactive\b"));
 
         // A section's pill stays current on the pages reached from it.
-        var twoFactor = nav.GetByRole(AriaRole.Link, new() { Name = "Two-factor authentication" });
+        var twoFactor = nav.GetByRole(AriaRole.Link, new() { Name = "Two-Factor Authentication" });
         await twoFactor.ClickAsync();
         await Expect(Ui.Heading(page, "Two-factor authentication (2FA)")).ToBeVisibleAsync();
-        await Ui.LinkButton(page, "Add authenticator app").ClickAsync();
+        await Ui.LinkButton(page, "Add Authenticator App").ClickAsync();
         await Expect(Ui.Heading(page, "Configure authenticator app")).ToBeVisibleAsync();
         await Expect(page).ToHaveURLAsync(new Regex("/manage-account/enable-authenticator$"));
         await Expect(twoFactor).ToHaveClassAsync(new Regex(@"\bactive\b"));
@@ -79,7 +79,8 @@ public sealed class ManageAccountTests : UiTestBase
         await page.GetByRole(AriaRole.Button, new() { Name = "Save" }).ClickAsync();
 
         await Expect(page.GetByText("Your profile has been updated")).ToBeVisibleAsync();
-        await Expect(page.Locator(".user-text")).ToHaveTextAsync(newName);
+        // The top nav's user menu is a button named for the user
+        await Expect(page.GetByRole(AriaRole.Button, new() { Name = newName, Exact = true })).ToBeVisibleAsync();
     }
 
     [Test]
@@ -95,7 +96,7 @@ public sealed class ManageAccountTests : UiTestBase
         await page.GotoAsync("/manage-account/email");
         await Expect(page.GetByText(user.Email)).ToBeVisibleAsync();
         await page.GetByText("Public Bids").ClickAsync();
-        await page.GetByRole(AriaRole.Button, new() { Name = "Change email settings" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Change Email Settings" }).ClickAsync();
         await Expect(page.GetByText("Email Settings Updated.")).ToBeVisibleAsync();
 
         await page.ReloadAsync();
@@ -109,7 +110,7 @@ public sealed class ManageAccountTests : UiTestBase
     {
         var user = await NewUserAsync();
         var page = await NewSignedInPageAsync(user, "/manage-account/email");
-        var changeEmail = page.GetByRole(AriaRole.Button, new() { Name = "Change email", Exact = true });
+        var changeEmail = page.GetByRole(AriaRole.Button, new() { Name = "Change Email", Exact = true });
 
         await changeEmail.ClickAsync();
         await Expect(page.GetByText("Your email is unchanged.")).ToBeVisibleAsync();
@@ -129,13 +130,13 @@ public sealed class ManageAccountTests : UiTestBase
         await page.GetByLabel("Current password").FillAsync("NotTheRightPassword");
         await page.GetByLabel("New password", new() { Exact = true }).FillAsync(newPassword);
         await page.GetByLabel("Confirm new password").FillAsync(newPassword);
-        await page.GetByRole(AriaRole.Button, new() { Name = "Update password" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Update Password" }).ClickAsync();
         await Expect(page.GetByText("Incorrect password.")).ToBeVisibleAsync();
 
         await page.GetByLabel("Current password").FillAsync(user.Password);
         await page.GetByLabel("New password", new() { Exact = true }).FillAsync(newPassword);
         await page.GetByLabel("Confirm new password").FillAsync(newPassword);
-        await page.GetByRole(AriaRole.Button, new() { Name = "Update password" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Update Password" }).ClickAsync();
         await Expect(page.GetByText("Your password has been changed.")).ToBeVisibleAsync();
         await Expect(page.GetByText("Incorrect password.")).ToHaveCountAsync(0);
         await Expect(page.GetByLabel("Current password")).ToHaveValueAsync("");
@@ -146,7 +147,7 @@ public sealed class ManageAccountTests : UiTestBase
     {
         var user = await NewUserAsync();
         var page = await NewSignedInPageAsync(user, "/manage-account/two-factor-authentication");
-        await Ui.LinkButton(page, "Add authenticator app").ClickAsync();
+        await Ui.LinkButton(page, "Add Authenticator App").ClickAsync();
         var sharedKey = await page.Locator("kbd").InnerTextAsync();
         await Expect(page.Locator("svg.qr-code")).ToBeVisibleAsync();
 
@@ -162,7 +163,7 @@ public sealed class ManageAccountTests : UiTestBase
 
         // Once 2FA is on, its page offers new codes and turning it off.
         await page.GotoAsync("/manage-account/two-factor-authentication");
-        await Ui.LinkButton(page, "Reset recovery codes").ClickAsync();
+        await Ui.LinkButton(page, "Reset Recovery Codes").ClickAsync();
         await page.GetByRole(AriaRole.Button, new() { Name = "Generate Recovery Codes" }).ClickAsync();
         await Expect(page.GetByText("You have generated new recovery codes.")).ToBeVisibleAsync();
         await Expect(page.Locator("code")).ToHaveCountAsync(10);
@@ -176,6 +177,17 @@ public sealed class ManageAccountTests : UiTestBase
     }
 
     [Test]
+    public async Task DisablingTwoFactorWhenItIsOffGoesToTwoFactor()
+    {
+        var user = await NewUserAsync();
+        var page = await NewSignedInPageAsync(user, "/manage-account/disable-2fa");
+
+        await Expect(page).ToHaveURLAsync(new Regex("/manage-account/two-factor-authentication$"));
+        await Expect(Ui.Heading(page, "Two-factor authentication (2FA)")).ToBeVisibleAsync();
+        await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Disable 2FA" })).ToHaveCountAsync(0);
+    }
+
+    [Test]
     public async Task ResettingTheAuthenticatorGoesOnToSettingItUp()
     {
         var user = await NewUserAsync();
@@ -183,7 +195,7 @@ public sealed class ManageAccountTests : UiTestBase
         var firstKey = await page.Locator("kbd").InnerTextAsync();
 
         await page.GotoAsync("/manage-account/reset-authenticator");
-        await page.GetByRole(AriaRole.Button, new() { Name = "Reset authenticator key" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Reset Authenticator Key" }).ClickAsync();
 
         await Expect(page.GetByText("Your authenticator app key has been reset, you will need to configure your authenticator app using the new key.")).ToBeVisibleAsync();
         await Expect(page).ToHaveURLAsync(new Regex("/manage-account/enable-authenticator$"));
@@ -210,25 +222,25 @@ public sealed class ManageAccountTests : UiTestBase
         var issue = page.GetByLabel("What do you need help with?");
 
         await issue.FillAsync("Too short");
-        await page.GetByRole(AriaRole.Button, new() { Name = "Open support ticket" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Open Support Ticket" }).ClickAsync();
         await Expect(page.GetByText("Please enter at least 10 characters describing your issue.")).ToBeVisibleAsync();
 
         await issue.FillAsync("My league page will not load.");
-        await page.GetByRole(AriaRole.Button, new() { Name = "Open support ticket" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Open Support Ticket" }).ClickAsync();
         await Expect(page.GetByText("Your support ticket was created. Use the verification code below when you contact support.")).ToBeVisibleAsync();
         await Expect(page.GetByText("Support verification code:")).ToBeVisibleAsync();
         await Expect(issue).ToHaveValueAsync("My league page will not load.");
 
         await issue.FillAsync("My league page will not load on my phone.");
-        await page.GetByRole(AriaRole.Button, new() { Name = "Update issue" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Update Issue" }).ClickAsync();
         await Expect(page.GetByText("Your support ticket issue was updated.")).ToBeVisibleAsync();
 
-        await page.GetByRole(AriaRole.Button, new() { Name = "Close support ticket" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Close Support Ticket" }).ClickAsync();
         await Expect(page.GetByText("Your support ticket has been closed.")).ToBeVisibleAsync();
         await Expect(Ui.Heading(page, "Resolved tickets")).ToBeVisibleAsync();
         await Expect(page.GetByText("My league page will not load on my phone.")).ToBeVisibleAsync();
         await Expect(page.GetByText("Closed by user.")).ToBeVisibleAsync();
-        await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Open support ticket" })).ToBeVisibleAsync();
+        await Expect(page.GetByRole(AriaRole.Button, new() { Name = "Open Support Ticket" })).ToBeVisibleAsync();
     }
 
     [Test]
@@ -238,11 +250,11 @@ public sealed class ManageAccountTests : UiTestBase
         var page = await NewSignedInPageAsync(user, "/manage-account/delete-account");
 
         await page.GetByLabel("Password").FillAsync("NotTheRightPassword");
-        await page.GetByRole(AriaRole.Button, new() { Name = "Delete my account" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Delete My Account" }).ClickAsync();
         await Expect(page.GetByText("Incorrect password.")).ToBeVisibleAsync();
 
         await page.GetByLabel("Password").FillAsync(user.Password);
-        await page.GetByRole(AriaRole.Button, new() { Name = "Delete my account" }).ClickAsync();
+        await page.GetByRole(AriaRole.Button, new() { Name = "Delete My Account" }).ClickAsync();
         await Expect(Ui.LinkButton(page, "Log In")).ToBeVisibleAsync();
         await Expect(page).Not.ToHaveURLAsync(new Regex("manage-account"));
     }

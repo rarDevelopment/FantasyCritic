@@ -9,7 +9,7 @@
       <p class="mb-0">This process disables 2FA until you verify your authenticator app. If you do not complete your authenticator app configuration you may lose access to your account.</p>
     </b-alert>
     <b-alert v-if="submit.errorInfo" variant="danger" :model-value="true">{{ submit.errorInfo }}</b-alert>
-    <b-button id="reset-authenticator-button" variant="danger" :disabled="submit.isBusy" @click="reset">Reset authenticator key</b-button>
+    <b-button id="reset-authenticator-button" variant="danger" :disabled="submit.isBusy" @click="reset">Reset Authenticator Key</b-button>
   </section>
 </template>
 

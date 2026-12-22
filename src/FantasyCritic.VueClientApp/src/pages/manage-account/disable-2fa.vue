@@ -10,8 +10,10 @@
         <router-link :to="{ name: 'manageAccountResetAuthenticator' }">reset your authenticator keys.</router-link>
       </p>
     </b-alert>
+    <b-alert v-if="load.errorInfo" variant="danger" :model-value="true">{{ load.errorInfo }}</b-alert>
     <b-alert v-if="submit.errorInfo" variant="danger" :model-value="true">{{ submit.errorInfo }}</b-alert>
-    <b-button variant="danger" :disabled="submit.isBusy" @click="disable">Disable 2FA</b-button>
+    <loadingSpinner v-if="!isTwoFactorEnabled && !load.errorInfo" />
+    <b-button v-else-if="isTwoFactorEnabled" variant="danger" :disabled="submit.isBusy" @click="disable">Disable 2FA</b-button>
   </section>
 </template>
 
@@ -19,6 +21,7 @@
 import { defineComponent } from 'vue';
 
 import { accountManageClient } from '@/api/clients';
+import LoadingSpinner from '@/components/generic/loadingSpinner.vue';
 import { useRequest } from '@/composables/useRequest';
 
 definePage({
@@ -29,8 +32,30 @@ definePage({
 });
 
 export default defineComponent({
+  components: {
+    LoadingSpinner
+  },
   setup() {
-    return { submit: useRequest() };
+    return { load: useRequest(), submit: useRequest() };
+  },
+  data() {
+    return {
+      isTwoFactorEnabled: false
+    };
+  },
+  async created() {
+    const result = await this.load.makeRequest(() => accountManageClient.twoFactorStatus(), 'Something went wrong when fetching your two-factor authentication settings.');
+    if (!result.ok) {
+      return;
+    }
+
+    // Nothing to disable: back to Two-factor authentication, as the old page wouldn't open either. Replace, so Back doesn't return here.
+    if (!result.value.isTwoFactorEnabled) {
+      await this.$router.replace({ name: 'manageAccountTwoFactorAuthentication' });
+      return;
+    }
+
+    this.isTwoFactorEnabled = true;
   },
   methods: {
     async disable(): Promise<void> {

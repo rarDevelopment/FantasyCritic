@@ -25,7 +25,7 @@
           <label for="delete-password" class="form-label">Password</label>
           <input id="delete-password" v-model="password" type="password" autocomplete="current-password" class="form-control" />
         </div>
-        <b-button type="submit" variant="danger" :disabled="submit.isBusy || deleted">Delete my account</b-button>
+        <b-button type="submit" variant="danger" :disabled="submit.isBusy || deleted">Delete My Account</b-button>
       </form>
     </div>
   </section>
