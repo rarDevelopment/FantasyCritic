@@ -175,5 +175,4 @@ public interface IFantasyCriticRepo
     Task<IReadOnlyList<SingleGameNews>> GetMyGameNews(FantasyCriticUser user);
     Task<bool> HasUnfinishedDraft(Guid leagueID, int year);
     Task SetUnderReview(LeagueYear leagueYear, bool underReview, LeagueManagerAction action);
-    Task ChangeLeagueYearName(LeagueYearKey key, string? leagueYearName);
 }
