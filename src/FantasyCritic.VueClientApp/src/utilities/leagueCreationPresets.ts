@@ -155,7 +155,7 @@ export function getDefaultDraftName(draftIndex: number): string {
 
 export function buildOneShotDraft(standardGames: number, counterPicks: number, existing?: Partial<DraftSettingsRequest>): DraftSettingsRequest {
   return {
-    name: getDefaultDraftName(0),
+    name: existing?.name ?? getDefaultDraftName(0),
     scheduledDate: existing?.scheduledDate,
     gamesToDraft: standardGames,
     counterPicksToDraft: counterPicks,

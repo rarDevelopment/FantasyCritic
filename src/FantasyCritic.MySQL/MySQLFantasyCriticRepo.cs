@@ -1052,13 +1052,11 @@ public class MySQLFantasyCriticRepo : IFantasyCriticRepo
             new { draftID = draftToComplete.DraftID });
     }
 
-    public async Task ResetDraft(LeagueYear leagueYear, LeagueDraft draftToReset, Instant timestamp)
+    public async Task ResetDraft(LeagueYear leagueYear, LeagueDraft draftToReset, LeagueManagerAction resetDraftAction)
     {
         const string gameDeleteSQL = "DELETE FROM tbl_league_publishergame WHERE PublisherID IN @publisherIDs AND DraftID = @draftID";
         const string skipDeleteSQL = "DELETE FROM tbl_league_draftpickskip WHERE DraftID = @draftID";
         string draftResetSQL = $"UPDATE tbl_league_draft SET PlayStatus = '{PlayStatus.NotStartedDraft.Value}', DraftStartedTimestamp = NULL WHERE DraftID = @draftID";
-
-        LeagueManagerAction resetDraftAction = new LeagueManagerAction(leagueYear.Key, timestamp, "Draft Reset", $"Draft '{draftToReset.Name}' was reset.");
 
         await using var connection = new MySqlConnection(_connectionString);
         await connection.OpenAsync();
@@ -1236,7 +1234,8 @@ public class MySQLFantasyCriticRepo : IFantasyCriticRepo
 
         const string editFirstDraftSQL =
             """
-            UPDATE tbl_league_draft SET GamesToDraft = @gamesToDraft, CounterPicksToDraft = @counterPicksToDraft, CounterPicksMustBeFromThisDraft = @counterPicksMustBeFromThisDraft
+            UPDATE tbl_league_draft
+            SET Name = @name, ScheduledDate = @scheduledDate, GamesToDraft = @gamesToDraft, CounterPicksToDraft = @counterPicksToDraft, CounterPicksMustBeFromThisDraft = @counterPicksMustBeFromThisDraft
             WHERE DraftID = @draftID;
             """;
 
@@ -1250,7 +1249,15 @@ public class MySQLFantasyCriticRepo : IFantasyCriticRepo
         await connection.ExecuteAsync(editLeagueYearSQL, leagueYearEntity, transaction);
         if (leagueYear.Drafts.Count == 1)
         {
-            await connection.ExecuteAsync(editFirstDraftSQL, new { draftID = leagueYear.FirstDraft.DraftID, gamesToDraft = leagueYear.FirstDraft.GamesToDraft, counterPicksToDraft = leagueYear.FirstDraft.CounterPicksToDraft, counterPicksMustBeFromThisDraft = leagueYear.FirstDraft.CounterPicksMustBeFromThisDraft }, transaction);
+            await connection.ExecuteAsync(editFirstDraftSQL, new
+            {
+                draftID = leagueYear.FirstDraft.DraftID,
+                name = leagueYear.FirstDraft.Name,
+                scheduledDate = leagueYear.FirstDraft.ScheduledDate,
+                gamesToDraft = leagueYear.FirstDraft.GamesToDraft,
+                counterPicksToDraft = leagueYear.FirstDraft.CounterPicksToDraft,
+                counterPicksMustBeFromThisDraft = leagueYear.FirstDraft.CounterPicksMustBeFromThisDraft
+            }, transaction);
         }
         await connection.ExecuteAsync(deleteTagsSQL, yearQuery, transaction);
         await SaveLeagueSlots(leagueYear.Key, leagueYear.Options.LeagueSlots, slotAssignments, connection, transaction);

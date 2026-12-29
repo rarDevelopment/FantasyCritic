@@ -41,7 +41,10 @@ public class EditLeagueYearRequest
             parsed.TradingSystem, parsed.TiebreakSystem, parsed.ReleaseSystem,
             parsed.IneligibleGameSystem, parsed.CounterPickDeadline,
             parsed.MightReleaseDroppableDate, parsed.BidsOnlyBeforeNextScheduledDraft);
-        var firstDraftParams = FirstDraft?.ToDomain(0);
+        //A request without a draft name keeps the current one, rather than going back to the default.
+        var firstDraftParams = FirstDraft is null
+            ? null
+            : (FirstDraft with { Name = FirstDraft.Name ?? existingLeagueYear.FirstDraft.Name }).ToDomain(0);
         return (settings, firstDraftParams);
     }
 
